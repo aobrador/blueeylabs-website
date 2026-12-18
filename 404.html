@@ -3,41 +3,78 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>404 — Page Not Found | Blueey Labs</title>
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png" />
-  <link rel="stylesheet" href="assets/css/style.css" />
+  <title>Page not found | Blueey Labs</title>
+  <meta name="description" content="This page doesn't exist on blueeylabs.com." />
+  <link rel="canonical" href="https://blueeylabs.com/404" />
+  <meta name="theme-color" content="#0A1228" />
+  <script>(function(){try{var t=localStorage.getItem('theme');document.documentElement.dataset.theme=(t==='light'?'light':'dark');}catch(e){}document.documentElement.classList.add('js');})();</script>
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16.png" />
+  <meta property="og:title" content="Page not found | Blueey Labs" />
+  <meta property="og:description" content="This page doesn't exist on blueeylabs.com." />
+  <meta property="og:image" content="https://blueeylabs.com/assets/images/og-image.png" />
+  <meta property="og:url" content="https://blueeylabs.com/404" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="/assets/css/style.css" />
 </head>
 <body>
 <nav>
   <div class="nav-inner">
-    <a href="index.html" class="nav-logo"><img src="assets/images/logo.svg" alt="Blueey Labs" height="28" /></a>
+    <a href="/index.html" class="wordmark" aria-label="Blueey Labs home">blueey<span>/</span><i>labs</i></a>
     <ul class="nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="products.html">Products</a></li>
-      <li><a href="collects.html">Collects</a></li>
-      <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
+      <li><a href="/products.html">Apps</a></li>
+      <li><a href="/collects.html">Collects</a></li>
+      <li><a href="/contact.html">Contact</a></li>
     </ul>
-    <button class="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
+    </button>
+    <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
   </div>
 </nav>
 
-<div class="orbs">
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
-</div>
-
-<div class="not-found">
+<main class="not-found">
   <div class="not-found-inner">
     <div class="not-found-code">404</div>
-    <h2>Nothing here.</h2>
-    <p>The page you're looking for doesn't exist or may have moved.</p>
+    <h2 data-type>This card isn't in the binder.</h2>
+    <p>The page you're looking for doesn't exist or has moved.</p>
     <div class="not-found-actions">
-      <a href="index.html" class="btn btn-primary">Go Home</a>
-      <a href="contact.html" class="btn btn-ghost">Contact Us</a>
+      <a href="/" class="btn btn-primary">Go to the homepage</a>
+      <a href="/contact" class="btn btn-line">Contact us</a>
     </div>
   </div>
-</div>
+</main>
 
-<script src="assets/js/main.js"></script>
+<footer>
+  <div class="footer-inner">
+    <div class="footer-col">
+      <a href="/index.html" class="wordmark">blueey<span>/</span><i>labs</i></a>
+      <p class="footer-tag">Apps and trading cards, made in Orlando.</p>
+      <div class="footer-copy"><p>© 2026 Blueey Labs, LLC</p></div>
+    </div>
+    <div class="footer-col">
+      <span class="footer-col-label">Blueey Labs</span>
+      <ul class="footer-links">
+        <li><a href="/blufinn/">Blufinn</a></li>
+        <li><a href="/stocklore/">StockLore</a></li>
+        <li><a href="/fee-calculator.html">Seller fee calculator</a></li>
+        <li><a href="/collects.html">Blueey Collects</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <span class="footer-col-label">Legal</span>
+      <ul class="footer-links">
+        <li><a href="/legal/terms.html">Terms of Service</a></li>
+        <li><a href="/legal/privacy.html">Privacy Policy</a></li>
+        <li><a href="/blufinn/terms.html">Blufinn Terms</a></li>
+        <li><a href="/blufinn/privacy.html">Blufinn Privacy</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/main.js"></script>
 </body>
 </html>

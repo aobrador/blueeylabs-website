@@ -3,338 +3,134 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contact — Blueey Labs</title>
-  <meta name="description" content="Get in touch with Blueey Labs for IT consulting, app development, web development, or to learn more about Blufinn." />
+  <title>Contact | Blueey Labs</title>
+  <meta name="description" content="Get in touch with Blueey Labs about an app, a website or IT help, to hear when Blufinn launches, or to sell Lorcana cards to Blueey Collects." />
+  <link rel="canonical" href="https://blueeylabs.com/contact" />
+  <meta name="theme-color" content="#0A1228" />
+  <script>(function(){try{var t=localStorage.getItem('theme');document.documentElement.dataset.theme=(t==='light'?'light':'dark');}catch(e){}document.documentElement.classList.add('js');})();</script>
   <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon-16.png" />
-  <meta property="og:title" content="Contact — Blueey Labs" />
-  <meta property="og:description" content="Get in touch with Blueey Labs for IT consulting, app development, web development, or to learn more about Blufinn." />
-  <meta property="og:image" content="assets/images/og-image.png" />
+  <meta property="og:title" content="Contact | Blueey Labs" />
+  <meta property="og:description" content="Get in touch with Blueey Labs about an app, a website or IT help, to hear when Blufinn launches, or to sell Lorcana cards to Blueey Collects." />
+  <meta property="og:image" content="https://blueeylabs.com/assets/images/og-image.png" />
+  <meta property="og:url" content="https://blueeylabs.com/contact" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="assets/css/style.css" />
   <style>
-    .contact-section {
-      padding: 40px 24px 100px;
+    .contact { display: grid; grid-template-columns: 5fr 7fr; gap: 72px; align-items: start; }
+    .direct { list-style: none; border-top: 1px solid var(--rule); margin: 28px 0 0; }
+    .direct li { border-bottom: 1px solid var(--rule); }
+    .direct a { display: block; padding: 16px 0; text-decoration: none; transition: padding 0.25s ease; }
+    .direct a:hover { padding-left: 10px; }
+    .direct strong { display: block; font-family: var(--display); font-size: 1.5rem; font-weight: 800; line-height: 1.1; }
+    .direct span { color: var(--ink-soft); font-size: 0.95rem; }
+    .form-panel { background: var(--mist); border-radius: 22px; padding: 40px; border: 1px solid var(--rule); }
+    .form-panel h2 { font-size: 2.4rem; margin-bottom: 6px; }
+    .form-panel h2 + p { margin-bottom: 26px; }
+    .field { margin-bottom: 18px; }
+    .field label { display: block; font-weight: 600; font-size: 0.95rem; margin-bottom: 7px; color: var(--ink); }
+    .field input, .field select, .field textarea {
+      width: 100%; font: inherit; font-size: 1rem; color: var(--ink); background: var(--paper);
+      border: 1.5px solid var(--rule); border-radius: 10px; padding: 13px 14px; transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
-
-    .contact-grid {
-      max-width: 1160px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr 1.6fr;
-      gap: 48px;
-      align-items: start;
-    }
-
-    /* ── Left Column ── */
-    .contact-info h2 { margin-bottom: 16px; }
-    .contact-info > p { font-size: 1rem; line-height: 1.75; margin-bottom: 40px; }
-
-    .contact-items { display: flex; flex-direction: column; gap: 16px; margin-bottom: 40px; }
-
-    .contact-item {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      padding: 18px 20px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      text-decoration: none;
-      transition: all 0.25s ease;
-    }
-
-    .contact-item:hover {
-      border-color: var(--border-hover);
-      background: rgba(26,109,255,0.05);
-      transform: translateX(4px);
-    }
-
-    .contact-item-icon {
-      width: 42px; height: 42px;
-      border-radius: 10px;
-      background: rgba(26,109,255,0.12);
-      border: 1px solid rgba(26,109,255,0.2);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.1rem;
-      flex-shrink: 0;
-    }
-
-    .contact-item-text { flex: 1; }
-    .contact-item-label { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
-    .contact-item-value { font-size: 0.92rem; color: var(--text-primary); font-weight: 500; margin-top: 2px; }
-
-    .contact-divider {
-      height: 1px;
-      background: var(--border);
-      margin: 32px 0;
-    }
-
-    .services-quick h4 {
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 14px;
-    }
-
-    .services-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .services-list span {
-      font-size: 0.8rem;
-      padding: 6px 12px;
-      border-radius: 8px;
-      background: rgba(255,255,255,0.04);
-      border: 1px solid var(--border);
-      color: var(--text-secondary);
-    }
-
-    /* ── Right Column: Form ── */
-    .contact-form-card {
-      background: rgba(10,22,40,0.6);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 48px 44px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .contact-form-card::before {
-      content: '';
-      position: absolute;
-      top: -60px; right: -60px;
-      width: 300px; height: 300px;
-      background: radial-gradient(circle, rgba(26,109,255,0.06) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .form-title { font-size: 1.4rem; margin-bottom: 6px; }
-    .form-subtitle { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 36px; }
-
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 20px;
-    }
-
-    .form-group label {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      letter-spacing: 0.04em;
-    }
-
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-      background: rgba(255,255,255,0.04);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 13px 16px;
-      color: var(--text-primary);
-      font-family: inherit;
-      font-size: 0.92rem;
-      outline: none;
-      transition: all 0.2s ease;
-      width: 100%;
-    }
-
-    .form-group input::placeholder,
-    .form-group textarea::placeholder { color: var(--text-muted); }
-
-    .form-group input:focus,
-    .form-group select:focus,
-    .form-group textarea:focus {
-      border-color: var(--blue);
-      background: rgba(26,109,255,0.06);
-      box-shadow: 0 0 0 3px rgba(26,109,255,0.12);
-    }
-
-    .form-group select option { background: #0A1628; color: var(--text-primary); }
-
-    .form-group textarea { resize: vertical; min-height: 130px; line-height: 1.6; }
-
-    .form-submit {
-      width: 100%;
-      justify-content: center;
-      font-size: 1rem;
-      padding: 16px 28px;
-      margin-top: 8px;
-    }
-
-    .form-note {
-      text-align: center;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-top: 14px;
-    }
-
-    /* ── Success State ── */
-    .form-success {
-      display: none;
-      text-align: center;
-      padding: 48px 24px;
-    }
-
-    .success-icon {
-      width: 64px; height: 64px;
-      border-radius: 50%;
-      background: rgba(0,212,255,0.12);
-      border: 1px solid rgba(0,212,255,0.25);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.8rem;
-      margin: 0 auto 24px;
-    }
-
-    .form-success h3 { margin-bottom: 10px; }
-    .form-success p { font-size: 0.9rem; }
-
-    @media (max-width: 900px) {
-      .contact-grid { grid-template-columns: 1fr; }
-      .contact-form-card { padding: 36px 28px; }
-    }
-
-    @media (max-width: 560px) {
-      .form-row { grid-template-columns: 1fr; }
-      .contact-form-card { padding: 28px 20px; }
-    }
+    .field textarea { min-height: 150px; resize: vertical; }
+    .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--link); box-shadow: 0 0 0 4px var(--accent-soft); }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-error { display: none; margin-top: 14px; color: #C2410C; font-weight: 600; }
+    :root[data-theme="dark"] .form-error { color: #FDBA74; }
+    .form-note { margin-top: 14px; font-size: 0.88rem; color: var(--ink-faint); }
+    #formSuccess { display: none; text-align: left; padding: 20px 0; }
+    #formSuccess svg { width: 64px; height: 64px; margin-bottom: 18px; }
+    #formSuccess circle { fill: var(--money); }
+    #formSuccess path { fill: none; stroke: #fff; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 40; stroke-dashoffset: 40; animation: draw 0.5s 0.2s ease forwards; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    @media (max-width: 900px) { .contact { grid-template-columns: 1fr; gap: 48px; } .form-panel { padding: 28px 20px; } .two { grid-template-columns: 1fr; gap: 0; } }
   </style>
 </head>
-<body>
-
-<!-- Navigation -->
+<body data-nav="contact">
 <nav>
   <div class="nav-inner">
-    <a href="index.html" class="nav-logo"><img src="assets/images/logo.svg" alt="Blueey Labs" height="28" /></a>
+    <a href="index.html" class="wordmark" aria-label="Blueey Labs home">blueey<span>/</span><i>labs</i></a>
     <ul class="nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="products.html">Products</a></li>
+      <li><a href="products.html">Apps</a></li>
       <li><a href="collects.html">Collects</a></li>
-      <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
+      <li><a href="contact.html">Contact</a></li>
     </ul>
-    <button class="hamburger" aria-label="Toggle menu">
-      <span></span><span></span><span></span>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
     </button>
+    <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
   </div>
 </nav>
 
-<!-- Page Hero -->
-<div class="page-hero">
-  <div class="container">
-    <div class="section-label fade-up">Let's Talk</div>
-    <h1 class="fade-up fade-up-delay-1">Get In <span class="gradient-text">Touch</span></h1>
-    <p class="fade-up fade-up-delay-2">Have a project, a question, or just want to know more about Blufinn? We're here.</p>
+<header class="page-hero">
+  <div class="wrap">
+    <h1 data-type>Say hello.</h1>
+    <p class="lede">A project, a question, or you want to know when Blufinn launches. A real person reads every message.</p>
   </div>
-</div>
+</header>
 
-<div class="divider"></div>
-
-<!-- Contact Content -->
-<section class="contact-section">
-  <div class="contact-grid">
-
-    <!-- Left: Info -->
-    <div class="contact-info fade-up">
-      <h2>We'd love to<br><span class="gradient-text">hear from you.</span></h2>
-      <p>Whether you need IT consulting, an app built, or want to be first to know when Blufinn drops — reach out and we'll get back to you.</p>
-
-      <div class="contact-items">
-        <a href="mailto:info@blueeylabs.com" class="contact-item">
-          <div class="contact-item-icon">✉️</div>
-          <div class="contact-item-text">
-            <div class="contact-item-label">Email</div>
-            <div class="contact-item-value">info@blueeylabs.com</div>
-          </div>
-        </a>
-      </div>
-
-      <div class="contact-divider"></div>
-
-      <div class="services-quick">
-        <h4>We can help with</h4>
-        <div class="services-list">
-          <span>IT Consulting</span>
-          <span>App Development</span>
-          <span>Web Development</span>
-          <span>Utility Apps</span>
-          <span>Blufinn</span>
-        </div>
-      </div>
+<section class="sec">
+  <div class="wrap contact">
+    <div data-reveal>
+      <h2 style="font-size:2.4rem">Reach us directly.</h2>
+      <ul class="direct">
+        <li><a href="mailto:info@blueeylabs.com"><strong>info@blueeylabs.com</strong><span>Apps, websites, IT help and Blufinn</span></a></li>
+        <li><a href="https://ig.me/m/blueeycollects" target="_blank" rel="noopener"><strong>@blueeycollects</strong><span>Selling or buying Lorcana cards</span></a></li>
+        <li><a href="https://www.whatnot.com/user/blueeytv/shows" target="_blank" rel="noopener"><strong>Whatnot live</strong><span>Weekly card shows at @blueeytv</span></a></li>
+      </ul>
+      <p class="muted" style="margin-top:22px">Based in Orlando, Florida. We usually reply within a day.</p>
     </div>
 
-    <!-- Right: Form -->
-    <div class="contact-form-card fade-up fade-up-delay-1">
-      <h3 class="form-title">Send us a message</h3>
-      <p class="form-subtitle">We typically respond within 24 hours.</p>
-
+    <div class="form-panel" data-reveal style="--i:1">
       <form id="contactForm" action="https://formspree.io/f/xpqblrwz" method="POST">
-        <div class="form-row">
-          <div class="form-group">
-            <label for="name">Your Name</label>
-            <input type="text" id="name" name="name" placeholder="John Smith" required />
-          </div>
-          <div class="form-group">
-            <label for="email">Email Address</label>
-            <input type="email" id="email" name="email" placeholder="john@example.com" required />
-          </div>
+        <h2>Send a message</h2>
+        <p>It goes straight to info@blueeylabs.com.</p>
+        <div class="two">
+          <div class="field"><label for="name">Your name</label><input type="text" id="name" name="name" autocomplete="name" required /></div>
+          <div class="field"><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" required /></div>
         </div>
-
-        <div class="form-group">
-          <label for="subject">What can we help with?</label>
+        <div class="field">
+          <label for="subject">What's it about?</label>
           <select id="subject" name="subject">
-            <option value="" disabled selected>Select a topic...</option>
-            <option value="it-consulting">IT Consulting</option>
-            <option value="app-development">App Development</option>
-            <option value="web-development">Web Development</option>
-            <option value="utility-apps">Utility Apps</option>
-            <option value="blufinn">Blufinn — Notify Me at Launch</option>
-            <option value="other">Other</option>
+            <option value="" disabled selected>Pick a topic</option>
+            <option value="blufinn">Tell me when Blufinn launches</option>
+            <option value="app-development">An iPhone app</option>
+            <option value="web-development">A website</option>
+            <option value="it-consulting">IT help</option>
+            <option value="collects">Selling or buying cards</option>
+            <option value="other">Something else</option>
           </select>
         </div>
-
-        <div class="form-group">
-          <label for="message">Message</label>
-          <textarea id="message" name="message" placeholder="Tell us about your project or question..." required></textarea>
-        </div>
-
-        <button type="submit" class="btn btn-primary form-submit">Send Message →</button>
-        <p class="form-note">Your message goes directly to info@blueeylabs.com</p>
+        <div class="field"><label for="message">Message</label><textarea id="message" name="message" required></textarea></div>
+        <button type="submit" class="btn btn-primary">Send message</button>
+        <p class="form-error" id="formError" role="alert">Your message didn't send. Check your connection and try again, or email info@blueeylabs.com.</p>
       </form>
-
-      <div class="form-success" id="formSuccess">
-        <div class="success-icon">✓</div>
-        <h3>Message sent!</h3>
-        <p>Thanks for reaching out. We'll get back to you within 24 hours.</p>
+      <div id="formSuccess" tabindex="-1">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" /><path d="M19 33l9 9 17-19" /></svg>
+        <h2>Message sent.</h2>
+        <p>Thanks for writing. We'll reply to the email you gave, usually within a day.</p>
       </div>
     </div>
-
   </div>
 </section>
 
-<!-- Footer -->
 <footer>
   <div class="footer-inner">
     <div class="footer-col">
-      <a href="index.html" class="footer-logo"><img src="assets/images/logo.svg" alt="Blueey Labs" height="24" /></a>
-      <div class="footer-copy">
-        <p>© 2026 Blueey Labs, LLC. All rights reserved.</p>
-        <p style="margin-top:6px;">Made with ❤️ in Florida by Blueey Labs</p>
-      </div>
+      <a href="index.html" class="wordmark">blueey<span>/</span><i>labs</i></a>
+      <p class="footer-tag">Apps and trading cards, made in Orlando.</p>
+      <div class="footer-copy"><p>© 2026 Blueey Labs, LLC</p></div>
     </div>
     <div class="footer-col">
-      <span class="footer-col-label">Navigation</span>
+      <span class="footer-col-label">Blueey Labs</span>
       <ul class="footer-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="products.html">Products</a></li>
-      <li><a href="collects.html">Collects</a></li>
-        <li><a href="fee-calculator.html">Fee Calculator</a></li>
+        <li><a href="blufinn/">Blufinn</a></li>
+        <li><a href="stocklore/">StockLore</a></li>
+        <li><a href="fee-calculator.html">Seller fee calculator</a></li>
+        <li><a href="collects.html">Blueey Collects</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </div>
@@ -349,35 +145,29 @@
     </div>
   </div>
 </footer>
-
 <script src="assets/js/main.js"></script>
 <script>
   const form = document.getElementById('contactForm');
   const success = document.getElementById('formSuccess');
+  const err = document.getElementById('formError');
   if (form) {
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = form.querySelector('button[type="submit"]');
+      const label = btn.textContent;
       btn.textContent = 'Sending...';
       btn.disabled = true;
+      err.style.display = 'none';
       try {
-        const res = await fetch(form.action, {
-          method: 'POST',
-          body: new FormData(form),
-          headers: { 'Accept': 'application/json' }
-        });
-        if (res.ok) {
-          form.style.display = 'none';
-          success.style.display = 'block';
-        } else {
-          btn.textContent = 'Send Message →';
-          btn.disabled = false;
-          alert('Something went wrong. Please email us directly at info@blueeylabs.com');
-        }
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } });
+        if (!res.ok) throw new Error('send failed');
+        form.style.display = 'none';
+        success.style.display = 'block';
+        success.focus();
       } catch {
-        btn.textContent = 'Send Message →';
+        btn.textContent = label;
         btn.disabled = false;
-        alert('Something went wrong. Please email us directly at info@blueeylabs.com');
+        err.style.display = 'block';
       }
     });
   }
