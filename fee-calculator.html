@@ -6,97 +6,133 @@
   <title>Trading Card Seller Fee Calculator: eBay, Whatnot &amp; TCGPlayer | Blueey Labs</title>
   <meta name="description" content="Free fee calculator for trading card sellers. Enter a sale price and see what you keep after eBay, Whatnot and TCGPlayer fees, plus your real profit after cost and shipping." />
   <link rel="canonical" href="https://blueeylabs.com/fee-calculator" />
-  <meta name="theme-color" content="#0A1228" />
-  <script>(function(){try{var t=localStorage.getItem('theme');document.documentElement.dataset.theme=(t==='light'?'light':'dark');}catch(e){}document.documentElement.classList.add('js');})();</script>
   <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon-16.png" />
-  <meta property="og:title" content="Trading Card Seller Fee Calculator: eBay, Whatnot &amp; TCGPlayer | Blueey Labs" />
-  <meta property="og:description" content="Free fee calculator for trading card sellers. Enter a sale price and see what you keep after eBay, Whatnot and TCGPlayer fees, plus your real profit after cost and shipping." />
+  <meta property="og:title" content="Trading Card Seller Fee Calculator: eBay, Whatnot &amp; TCGPlayer" />
+  <meta property="og:description" content="See what you keep after eBay, Whatnot and TCGPlayer fees, and your real profit after cost and shipping." />
   <meta property="og:image" content="https://blueeylabs.com/assets/images/og-image.png" />
   <meta property="og:url" content="https://blueeylabs.com/fee-calculator" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="assets/css/style.css" />
   <link rel="stylesheet" href="assets/css/app-page.css" />
   <style>
-    .page-hero h1 { max-width: 14ch; }
-    .calc { max-width: var(--wrap); margin: 0 auto; padding: 48px var(--gutter) 72px; }
-    .calc-inputs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding: 24px; border-radius: 20px; background: var(--mist); border: 1px solid var(--rule); }
-    .field label { display: block; font-weight: 600; font-size: 0.95rem; color: var(--ink); margin-bottom: 2px; }
-    .field small { display: block; font-size: 0.82rem; color: var(--ink-faint); margin-bottom: 8px; min-height: 2.4em; line-height: 1.4; }
+    .calc-hero { padding: 140px 24px 40px; text-align: center; position: relative; z-index: 1; }
+    .calc-hero h1 { font-size: clamp(2.1rem, 5.5vw, 3.3rem); margin: 16px auto 14px; max-width: 760px; }
+    .calc-hero p { max-width: 600px; margin: 0 auto; font-size: 1.05rem; line-height: 1.7; }
+
+    .calc { max-width: 1000px; margin: 0 auto; padding: 0 24px 70px; position: relative; z-index: 1; }
+    .calc-inputs {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+      padding: 24px; border-radius: 20px; background: var(--bg-card); border: 1px solid var(--border);
+    }
+    .field label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--text-primary); margin-bottom: 4px; }
+    .field small { display: block; font-size: 0.74rem; color: var(--text-muted); margin-bottom: 8px; min-height: 2.3em; line-height: 1.4; }
     .money { position: relative; }
-    .money span { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--ink-faint); font-weight: 700; pointer-events: none; }
+    .money span {
+      position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+      color: var(--text-muted); font-weight: 600; pointer-events: none;
+    }
     .money input, .rate input {
-      width: 100%; font: inherit; font-size: 1.1rem; font-weight: 600; color: var(--ink); background: var(--paper);
-      border: 1.5px solid var(--rule); border-radius: 10px; padding: 12px 14px 12px 28px; font-variant-numeric: tabular-nums;
+      width: 100%; font: inherit; font-size: 1.05rem; font-weight: 600; color: var(--text-primary);
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 12px;
+      padding: 13px 14px 13px 28px; font-variant-numeric: tabular-nums;
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .money input:focus, .rate input:focus { outline: none; border-color: var(--ember); box-shadow: 0 0 0 4px var(--accent-soft); }
+    .money input:focus, .rate input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
     input[type=number]::-webkit-outer-spin-button, input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
     input[type=number] { -moz-appearance: textfield; appearance: textfield; }
 
-    .results { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 18px; }
-    .res { position: relative; padding: 22px 20px; border-radius: 18px; background: var(--paper); border: 1.5px solid var(--rule); transition: border-color 0.3s ease, transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.3s ease; }
-    .res.best { border-color: var(--ember); box-shadow: 0 24px 50px -30px var(--shadow); transform: translateY(-4px); }
-    .res .best-tag { position: absolute; top: -12px; right: 14px; font-size: 0.8rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; color: #fff; background: var(--ember); opacity: 0; transform: scale(0.8); transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1.4); }
-    .res.best .best-tag { opacity: 1; transform: none; }
-    .res h3 { font-size: 1.6rem; margin-bottom: 10px; }
-    .res .keep-label { font-size: 0.88rem; color: var(--ink-faint); }
-    .res .profit { font-family: var(--display); font-size: 2.6rem; font-weight: 900; line-height: 1; color: var(--money); font-variant-numeric: tabular-nums; margin: 4px 0 16px; }
-    .res .profit.neg { color: #E5484D; }
-    .res dl { display: grid; grid-template-columns: 1fr auto; gap: 7px 10px; font-size: 0.88rem; border-top: 1px solid var(--rule); padding-top: 12px; }
-    .res dt { color: var(--ink-soft); }
-    .res dd { color: var(--ink); font-variant-numeric: tabular-nums; text-align: right; }
-    .res .how { margin-top: 12px; font-size: 0.8rem; line-height: 1.5; color: var(--ink-faint); }
+    .results { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 16px; }
+    .res {
+      position: relative; padding: 22px 20px; border-radius: 18px; background: var(--bg-card);
+      border: 1px solid var(--border); transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .res.best { border-color: var(--accent-border); box-shadow: 0 12px 40px var(--accent-soft); transform: translateY(-3px); }
+    .res .best-tag {
+      position: absolute; top: -10px; right: 14px; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; padding: 4px 9px; border-radius: 999px; color: #fff; background: var(--accent-grad);
+      opacity: 0; transition: opacity 0.25s ease;
+    }
+    .res.best .best-tag { opacity: 1; }
+    .res h3 { font-size: 1rem; margin-bottom: 14px; }
+    .res .keep-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); }
+    .res .profit { font-size: 1.75rem; font-weight: 800; color: var(--text-primary); font-variant-numeric: tabular-nums; margin: 2px 0 14px; letter-spacing: -0.02em; }
+    .res .profit.neg { color: #F87171; }
+    .res dl { display: grid; grid-template-columns: 1fr auto; gap: 7px 10px; font-size: 0.82rem; border-top: 1px solid var(--border); padding-top: 12px; }
+    .res dt { color: var(--text-secondary); }
+    .res dd { color: var(--text-primary); font-variant-numeric: tabular-nums; text-align: right; }
+    .res .how { margin-top: 12px; font-size: 0.72rem; line-height: 1.5; color: var(--text-muted); }
 
-    .rates { margin-top: 18px; border-radius: 16px; background: var(--mist); border: 1px solid var(--rule); padding: 0 22px; }
-    .rates summary { cursor: pointer; list-style: none; padding: 16px 0; font-weight: 600; color: var(--ink); display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .rates { margin-top: 16px; border-radius: 16px; background: var(--bg-card); border: 1px solid var(--border); padding: 0 22px; }
+    .rates summary {
+      cursor: pointer; list-style: none; padding: 16px 0; font-weight: 600; font-size: 0.92rem; color: var(--text-primary);
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
     .rates summary::-webkit-details-marker { display: none; }
-    .rates summary::after { content: '+'; color: var(--ember); font-size: 1.4rem; transition: transform 0.25s ease; }
+    .rates summary::after { content: '+'; color: var(--accent); font-size: 1.3rem; transition: transform 0.25s ease; }
     .rates[open] summary::after { transform: rotate(45deg); }
     .rates-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; padding-bottom: 20px; }
-    .rates-grid h4 { font-size: 1.4rem; margin-bottom: 10px; }
-    .rate { display: grid; grid-template-columns: 1fr 96px; gap: 10px; align-items: center; margin-bottom: 8px; }
-    .rate label { font-size: 0.88rem; color: var(--ink-soft); }
-    .rate input { padding: 8px 10px; font-size: 0.95rem; text-align: right; }
+    .rates-grid h4 { font-size: 0.85rem; margin-bottom: 10px; color: var(--text-primary); }
+    .rate { display: grid; grid-template-columns: 1fr 92px; gap: 10px; align-items: center; margin-bottom: 8px; }
+    .rate label { font-size: 0.8rem; color: var(--text-secondary); }
+    .rate input { padding: 8px 10px; font-size: 0.9rem; text-align: right; }
     .rates-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding-bottom: 20px; }
-    .rates-foot button { font: inherit; font-size: 0.88rem; font-weight: 600; color: var(--ink); background: none; border: 1.5px solid var(--rule); border-radius: 999px; padding: 7px 14px; cursor: pointer; }
-    .rates-foot button:hover { border-color: var(--ink-faint); }
-    .disclaimer { margin-top: 18px; font-size: 0.85rem; line-height: 1.65; color: var(--ink-faint); max-width: none; }
-    .disclaimer a { color: var(--ink-soft); }
-    .app-narrow { max-width: var(--wrap); }
-    .faq-wrap .section-header { margin-bottom: 28px; }
+    .rates-foot button {
+      font: inherit; font-size: 0.8rem; font-weight: 600; color: var(--accent); background: none;
+      border: 1px solid var(--accent-border); border-radius: 999px; padding: 7px 14px; cursor: pointer;
+    }
+    .rates-foot button:hover { background: var(--accent-soft); }
+    .disclaimer { margin-top: 16px; font-size: 0.78rem; line-height: 1.65; color: var(--text-muted); }
+    .disclaimer a { color: var(--text-secondary); }
 
-    @media (max-width: 900px) { .calc-inputs, .results { grid-template-columns: 1fr 1fr; } .rates-grid { grid-template-columns: 1fr; gap: 14px; } }
-    @media (max-width: 520px) { .calc-inputs { padding: 18px; } .results { grid-template-columns: 1fr; } .field small { min-height: 0; } .res.best { transform: none; } }
+    @media (max-width: 900px) {
+      .calc-inputs, .results { grid-template-columns: 1fr 1fr; }
+      .rates-grid { grid-template-columns: 1fr; gap: 14px; }
+    }
+    @media (max-width: 520px) {
+      .calc-hero { padding: 116px 20px 30px; }
+      .calc { padding: 0 16px 50px; }
+      .calc-inputs { padding: 18px; }
+      .results { grid-template-columns: 1fr; }
+      .field small { min-height: 0; }
+      .res.best { transform: none; }
+    }
   </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Trading Card Seller Fee Calculator",
+    "url": "https://blueeylabs.com/fee-calculator",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Free calculator showing what trading card sellers keep after eBay, Whatnot and TCGPlayer fees.",
+    "publisher": { "@type": "Organization", "name": "Blueey Labs", "url": "https://blueeylabs.com" }
+  }
+  </script>
 </head>
 <body class="warm" data-nav="products">
 <nav>
   <div class="nav-inner">
-    <a href="index.html" class="wordmark" aria-label="Blueey Labs home">blueey<span>/</span><i>labs</i></a>
+    <a href="index.html" class="nav-logo"><img src="assets/images/logo.svg" alt="Blueey Labs" height="28" /></a>
     <ul class="nav-links">
-      <li><a href="products.html">Apps</a></li>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
       <li><a href="collects.html">Collects</a></li>
-      <li><a href="contact.html">Contact</a></li>
+      <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
     </ul>
-    <button class="theme-toggle" type="button" aria-label="Switch to dark mode">
-      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
-      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
-    </button>
-    <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    <button class="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
   </div>
 </nav>
 
-<header class="page-hero">
-  <div class="wrap">
-    <h1 data-type>Seller fee calculator</h1>
-    <p class="lede">Enter a sale and see what you actually keep on eBay, Whatnot, TCGPlayer and in person, side by side. Free, no sign-up.</p>
-  </div>
-</header>
+<section class="calc-hero">
+  <span class="badge badge-accent fade-up"><span class="badge-dot"></span>Free Tool</span>
+  <h1 class="fade-up fade-up-delay-1">Trading card seller <span class="accent-text">fee calculator</span></h1>
+  <p class="fade-up fade-up-delay-2">Enter a sale and see what you actually keep on eBay, Whatnot, TCGPlayer and in person, side by side.</p>
+</section>
 
 <section class="calc">
-  <form class="calc-inputs" id="inputs" onsubmit="return false" novalidate>
+  <form class="calc-inputs fade-up" id="inputs" onsubmit="return false" novalidate>
     <div class="field">
       <label for="price">Sale price</label>
       <small>What the card or product sells for.</small>
@@ -119,9 +155,9 @@
     </div>
   </form>
 
-  <div class="results" id="results" aria-live="polite"></div>
+  <div class="results fade-up" id="results" aria-live="polite"></div>
 
-  <details class="rates">
+  <details class="rates fade-up">
     <summary>Fee rates used (tap to adjust)</summary>
     <div class="rates-grid">
       <div>
@@ -163,9 +199,10 @@
 
 <section class="app-block" style="padding-top: 0;">
   <div class="app-narrow">
-    <div class="callout" data-reveal>
+    <div class="callout fade-up">
       <div>
-        <h2>Want this tracked for every sale?</h2>
+        <div class="section-label">StockLore · In development</div>
+        <h2>Want this tracked for <span class="accent-text">every sale?</span></h2>
         <p>StockLore is our upcoming app for trading-card sellers. It keeps your inventory, cost of goods and sales from every channel in one place, so you see real profit after fees without doing the math.</p>
         <div class="app-actions" style="justify-content:flex-start; margin-top: 22px;">
           <a href="stocklore/" class="btn btn-accent">See StockLore</a>
@@ -183,10 +220,11 @@
 
 <section class="app-block" style="padding-top: 0;" id="faq">
   <div class="app-narrow" style="max-width: 760px;">
-    <div class="section-header">
+    <div class="section-header fade-up">
+      <div class="section-label">How it works</div>
       <h2>About the math.</h2>
     </div>
-    <div class="faq">
+    <div class="faq fade-up">
       <details><summary>How is profit calculated?</summary><p>Sale price plus shipping charged, minus platform fees, minus what you paid for the item, minus your own shipping cost. Margin is that profit divided by the sale price plus shipping charged.</p></details>
       <details><summary>How are eBay fees calculated?</summary><p>A final value fee percentage on the sale price plus shipping charged, plus a small per-order fee that depends on whether the order is over $10. eBay also charges its percentage on the sales tax the buyer pays, which this calculator leaves out, so real fees run slightly higher.</p></details>
       <details><summary>How are Whatnot fees calculated?</summary><p>A commission percentage on the sale price, plus payment processing (a percentage and a flat amount) on the sale price plus shipping charged. Processing also applies to sales tax, which isn't included here.</p></details>
@@ -197,26 +235,22 @@
   </div>
 </section>
 
-
-
-
-
-
-
 <footer>
   <div class="footer-inner">
     <div class="footer-col">
-      <a href="index.html" class="wordmark">blueey<span>/</span><i>labs</i></a>
-      <p class="footer-tag">Apps and trading cards, made in Orlando.</p>
-      <div class="footer-copy"><p>© 2026 Blueey Labs, LLC</p></div>
+      <a href="index.html" class="footer-logo"><img src="assets/images/logo.svg" alt="Blueey Labs" height="24" /></a>
+      <div class="footer-copy">
+        <p>© 2026 Blueey Labs, LLC. All rights reserved.</p>
+        <p style="margin-top:6px;">Made with ❤️ in Florida by Blueey Labs</p>
+      </div>
     </div>
     <div class="footer-col">
-      <span class="footer-col-label">Blueey Labs</span>
+      <span class="footer-col-label">Navigation</span>
       <ul class="footer-links">
-        <li><a href="blufinn/">Blufinn</a></li>
-        <li><a href="stocklore/">StockLore</a></li>
-        <li><a href="fee-calculator.html">Seller fee calculator</a></li>
-        <li><a href="collects.html">Blueey Collects</a></li>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="collects.html">Collects</a></li>
+        <li><a href="fee-calculator.html">Fee Calculator</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </div>

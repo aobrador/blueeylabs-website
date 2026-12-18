@@ -3,146 +3,439 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Apps and services | Blueey Labs</title>
-  <meta name="description" content="Blufinn, a private money planner, and StockLore, inventory and profit tracking for card sellers. Plus iPhone apps, websites and IT help for small businesses." />
-  <link rel="canonical" href="https://blueeylabs.com/products" />
-  <meta name="theme-color" content="#0A1228" />
-  <script>(function(){try{var t=localStorage.getItem('theme');document.documentElement.dataset.theme=(t==='light'?'light':'dark');}catch(e){}document.documentElement.classList.add('js');})();</script>
+  <title>Products & Services — Blueey Labs</title>
+  <meta name="description" content="Explore Blueey Labs products including Blufinn and StockLore, and our full range of IT, app, and web development services." />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon-16.png" />
-  <meta property="og:title" content="Apps and services | Blueey Labs" />
-  <meta property="og:description" content="Blufinn, a private money planner, and StockLore, inventory and profit tracking for card sellers. Plus iPhone apps, websites and IT help for small businesses." />
-  <meta property="og:image" content="https://blueeylabs.com/assets/images/og-image.png" />
-  <meta property="og:url" content="https://blueeylabs.com/products" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <meta property="og:title" content="Products & Services — Blueey Labs" />
+  <meta property="og:description" content="Explore Blueey Labs products including Blufinn and StockLore, and our full range of IT, app, and web development services." />
+  <meta property="og:image" content="assets/images/og-image.png" />
   <link rel="stylesheet" href="assets/css/style.css" />
-  <link rel="stylesheet" href="assets/css/app-page.css" />
   <style>
-    .app-row { display: grid; grid-template-columns: 300px 1fr; gap: 72px; align-items: center; }
-    .app-row .tcard { --w: 280px; transform: rotate(-3deg); }
-    .app-row.flip .tcard { transform: rotate(3deg); }
-    .app-row .tcard:hover { transform: rotate(0deg) translateY(-6px); }
-    .app-row h2 { margin-bottom: 12px; }
-    .app-row .lede { margin-bottom: 24px; }
-    .app-row .check-list { margin-bottom: 30px; max-width: 34rem; }
+    /* ── Blufinn Feature ── */
+    .blufinn-section { padding: 40px 24px 100px; }
+
+    .blufinn-hero-card {
+      max-width: 1160px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, rgba(10,22,40,0.9) 0%, rgba(6,13,26,0.95) 100%);
+      border: 1px solid rgba(26,109,255,0.3);
+      border-radius: 24px;
+      padding: 72px 64px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .blufinn-hero-card::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 50%;
+      height: 100%;
+      background: radial-gradient(ellipse at 80% 30%, rgba(0,212,255,0.07) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .blufinn-top {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 36px;
+      align-items: flex-start;
+      margin-bottom: 56px;
+    }
+
+    .blufinn-icon {
+      width: 100px; height: 100px;
+      border-radius: 22px;
+      box-shadow: 0 16px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.08);
+      flex-shrink: 0;
+    }
+
+    .blufinn-headline { padding-top: 4px; }
+    .blufinn-headline .badge { margin-bottom: 14px; }
+    .blufinn-headline h2 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 12px; }
+    .blufinn-headline .tagline {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      font-style: italic;
+    }
+
+    .blufinn-desc {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      margin-bottom: 48px;
+      max-width: 680px;
+    }
+
+    .blufinn-features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+
+    .feature-item {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      transition: border-color 0.2s;
+    }
+
+    .feature-item:hover { border-color: var(--border-hover); }
+
+    .feature-icon {
+      font-size: 1.2rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .feature-text h4 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .feature-text p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.55; }
+
+    .blufinn-differentiators {
+      border-top: 1px solid var(--border);
+      padding-top: 40px;
+      margin-bottom: 48px;
+    }
+
+    .blufinn-differentiators h3 { margin-bottom: 24px; font-size: 1.1rem; color: var(--text-secondary); font-weight: 600; }
+
+    .diff-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .diff-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 18px;
+      background: rgba(0,212,255,0.05);
+      border: 1px solid rgba(0,212,255,0.12);
+      border-radius: 10px;
+    }
+
+    .diff-check {
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: rgba(0,212,255,0.15);
+      border: 1px solid rgba(0,212,255,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.7rem;
+      color: var(--cyan);
+      flex-shrink: 0;
+    }
+
+    .diff-item span { font-size: 0.88rem; color: var(--text-secondary); }
+
+    .blufinn-cta { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    /* ── StockLore ── */
+    .stocklore-section { padding: 0 24px 100px; }
+    .stocklore-card { border-color: rgba(245,128,74,0.3); background: linear-gradient(135deg, rgba(30,18,22,0.9) 0%, rgba(14,10,20,0.95) 100%); }
+    .stocklore-card::before { background: radial-gradient(ellipse at 80% 30%, rgba(245,128,74,0.09) 0%, transparent 65%); }
+    .warm-text { background: linear-gradient(135deg, #F5804A, #8B6BD9); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .badge-warm { background: rgba(245,128,74,0.12); color: #FF9E70; border: 1px solid rgba(245,128,74,0.25); }
+    .btn-warm { background: linear-gradient(135deg, #F5804A, #8B6BD9); color: #fff; box-shadow: 0 4px 24px rgba(245,128,74,0.3); }
+    .btn-warm:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(245,128,74,0.45); }
+    .stocklore-card .blufinn-desc { margin-bottom: 36px; }
+
+    /* ── Services Section ── */
+    .services-detailed { padding: 80px 24px 100px; }
+
+    .services-detailed-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .service-detail-card h3 { margin-bottom: 10px; }
+    .service-detail-card .desc { font-size: 0.9rem; margin-bottom: 20px; line-height: 1.65; }
+
+    .service-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(26,109,255,0.1);
+      color: #6AABFF;
+      border: 1px solid rgba(26,109,255,0.18);
+    }
+
     @media (max-width: 900px) {
-      .app-row { grid-template-columns: 1fr; gap: 40px; }
-      .app-row .tcard { --w: 250px; margin: 0 auto; }
+      .blufinn-hero-card { padding: 40px 32px; }
+      .blufinn-top { grid-template-columns: 1fr; gap: 24px; }
+      .blufinn-icon { width: 80px; height: 80px; }
+    }
+
+    @media (max-width: 600px) {
+      .blufinn-hero-card { padding: 32px 24px; }
     }
   </style>
 </head>
-<body data-nav="products">
+<body>
+
+<!-- Navigation -->
 <nav>
   <div class="nav-inner">
-    <a href="index.html" class="wordmark" aria-label="Blueey Labs home">blueey<span>/</span><i>labs</i></a>
+    <a href="index.html" class="nav-logo"><img src="assets/images/logo.svg" alt="Blueey Labs" height="28" /></a>
     <ul class="nav-links">
-      <li><a href="products.html">Apps</a></li>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
       <li><a href="collects.html">Collects</a></li>
-      <li><a href="contact.html">Contact</a></li>
+      <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
     </ul>
-    <button class="theme-toggle" type="button" aria-label="Switch to dark mode">
-      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
-      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
+    <button class="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
     </button>
-    <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
   </div>
 </nav>
 
-<header class="page-hero">
-  <div class="wrap">
-    <h1>Apps for <span data-rotate="your money.|your inventory.|your collection.|the way you work.">your money.</span></h1>
-    <p class="lede">We make small iPhone apps that do one job well. Here's what we're building, and how we can help with yours.</p>
+<!-- Page Hero -->
+<div class="page-hero">
+  <div class="container">
+    <div class="section-label fade-up">What We Build</div>
+    <h1 class="fade-up fade-up-delay-1">Products &<br><span class="gradient-text">Services</span></h1>
+    <p class="fade-up fade-up-delay-2">From utility apps to full IT solutions — everything we build is intentional, clean, and built to last.</p>
   </div>
-</header>
+</div>
 
-<section class="sec" id="blufinn">
-  <div class="wrap app-row">
-    <a class="tcard" href="blufinn/" style="--frame:#FFFFFF;--face:#F2F1EC" data-reveal>
-      <div class="tc-top"><span class="tc-name">Blufinn</span><span class="tc-cost">Coming soon</span></div>
-      <div class="tc-art"><img class="fill" src="assets/images/blufinn/01-home.jpg" alt="" style="object-position:50% 12%" /></div>
-      <div class="tc-body">
-        <div class="tc-type">iPhone app, money planner</div>
-        <p class="tc-text">Shows what's safe to spend from your paycheck after every bill and card payment.</p>
-        <div class="tc-foot"><span>Blueey Labs</span><span>1/3</span></div>
+<div class="divider"></div>
+
+<!-- Blufinn -->
+<section class="blufinn-section" id="blufinn">
+  <div class="blufinn-hero-card fade-up">
+
+    <div class="blufinn-top">
+      <img src="assets/images/blufinn-icon.webp" alt="Blufinn" class="blufinn-icon" />
+      <div class="blufinn-headline">
+        <span class="badge badge-cyan"><span class="badge-dot"></span>Coming Soon to App Store</span>
+        <h2><span class="gradient-text">Blufinn</span></h2>
+        <p class="tagline">Know what's due. Know what's left.</p>
       </div>
-    </a>
-    <div data-reveal style="--i:1">
-      <h2>Blufinn</h2>
-      <p class="lede">A money planner for credit cards, bills and paychecks. Know what's due, know what's left, and never connect your bank.</p>
-      <ul class="check-list">
-        <li>Plan which paycheck covers each payment</li>
-        <li>Card due dates, annual fees and rewards in one place</li>
-        <li>Ask Blufinn answers questions on your device</li>
-        <li>iPhone, iPad and Apple Watch</li>
-      </ul>
-      <div class="actions">
-        <a href="blufinn/" class="btn btn-primary">See Blufinn</a>
-        <a href="contact.html" class="btn btn-line">Tell me when it launches</a>
+    </div>
+
+    <p class="blufinn-desc">
+      Blufinn is a private, local-first money planner for credit cards, recurring bills, budgets, and paychecks.
+      It helps you track what's due, organize what each paycheck needs to cover, and see what money you have
+      left — with complete clarity and without linking your bank accounts.
+    </p>
+
+    <div class="blufinn-features">
+      <div class="feature-item">
+        <div class="feature-icon">💳</div>
+        <div class="feature-text">
+          <h4>Credit Card Tracking</h4>
+          <p>Due dates, statement dates, annual fees, rewards, and monthly credits — all in one place.</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">💵</div>
+        <div class="feature-text">
+          <h4>Paycheck Planning</h4>
+          <p>Assign bills, card payments, and recurring expenses to each paycheck so nothing slips through.</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🔁</div>
+        <div class="feature-text">
+          <h4>Recurring Hub</h4>
+          <p>Subscriptions and fixed monthly bills organized in a single, clear recurring expenses view.</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">📊</div>
+        <div class="feature-text">
+          <h4>Budget View</h4>
+          <p>Categories, line items, and remaining balances so you always know exactly where you stand.</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🔔</div>
+        <div class="feature-text">
+          <h4>Smart Alerts</h4>
+          <p>Surfaces upcoming and overdue payments before they become a problem.</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🤖</div>
+        <div class="feature-text">
+          <h4>Ask Blufinn</h4>
+          <p>A local assistant that answers your financial questions using only the data inside your app.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="blufinn-differentiators">
+      <h3>What makes it different</h3>
+      <div class="diff-grid">
+        <div class="diff-item">
+          <div class="diff-check">✓</div>
+          <span>Private by design — your data stays local</span>
+        </div>
+        <div class="diff-item">
+          <div class="diff-check">✓</div>
+          <span>No bank connection required</span>
+        </div>
+        <div class="diff-item">
+          <div class="diff-check">✓</div>
+          <span>Built around real-life: cards, bills & paychecks</span>
+        </div>
+        <div class="diff-item">
+          <div class="diff-check">✓</div>
+          <span>Focused on planning & timing, not noise</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="blufinn-cta">
+      <a href="blufinn/" class="btn btn-primary">Full Details</a>
+      <a href="contact.html" class="btn btn-outline">Get Notified at Launch</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- StockLore -->
+<section class="stocklore-section" id="stocklore">
+  <div class="blufinn-hero-card stocklore-card fade-up" data-tone="warm">
+    <div class="blufinn-top">
+      <img src="assets/images/stocklore-icon.webp" alt="StockLore" class="blufinn-icon" />
+      <div class="blufinn-headline">
+        <span class="badge badge-warm"><span class="badge-dot"></span>In Development</span>
+        <h2><span class="warm-text">StockLore</span></h2>
+        <p class="tagline">Know your inventory. Know your profit.</p>
+      </div>
+    </div>
+
+    <p class="blufinn-desc">
+      StockLore helps trading-card sellers and collectors track singles and sealed product, cost of goods,
+      and every sale across eBay, Whatnot, TCGPlayer and local deals, so you know your real profit after fees.
+    </p>
+
+    <div class="blufinn-features">
+      <div class="feature-item">
+        <div class="feature-icon">📦</div>
+        <div class="feature-text">
+          <h4>Inventory</h4>
+          <p>Singles and sealed product, organized in one place.</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🛒</div>
+        <div class="feature-text">
+          <h4>Sales From Any Channel</h4>
+          <p>Track every sale from eBay, Whatnot, TCGPlayer, local deals and more.</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">📈</div>
+        <div class="feature-text">
+          <h4>COGS &amp; Real Profit</h4>
+          <p>See cost of goods and what you actually made after platform fees.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="blufinn-cta">
+      <a href="stocklore/" class="btn btn-warm">Full Details</a>
+      <a href="contact.html" class="btn btn-ghost">Get Notified at Launch</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- Services -->
+<section class="services-detailed">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="section-label">Services</div>
+      <h2>Everything you need<br>to build and grow.</h2>
+      <p>We work with startups, small businesses, and individuals who need technology built right the first time.</p>
+    </div>
+
+    <div class="services-detailed-grid">
+      <div class="card service-detail-card fade-up">
+        <div class="icon-box">💻</div>
+        <h3>IT Consulting</h3>
+        <p class="desc">Strategic technology guidance and infrastructure support. We help you assess your current stack, plan smart upgrades, and solve problems before they slow you down.</p>
+        <div class="service-tags">
+          <span class="tag">Infrastructure</span>
+          <span class="tag">Strategy</span>
+          <span class="tag">Support</span>
+          <span class="tag">Security</span>
+        </div>
+      </div>
+
+      <div class="card service-detail-card fade-up fade-up-delay-1">
+        <div class="icon-box">📱</div>
+        <h3>App Development</h3>
+        <p class="desc">Native iOS and cross-platform mobile apps. We handle the full lifecycle — from wireframe to App Store submission — with clean code and thoughtful UX.</p>
+        <div class="service-tags">
+          <span class="tag">iOS / Swift</span>
+          <span class="tag">React Native</span>
+          <span class="tag">App Store</span>
+          <span class="tag">UX Design</span>
+        </div>
+      </div>
+
+      <div class="card service-detail-card fade-up fade-up-delay-2">
+        <div class="icon-box">🌐</div>
+        <h3>Web Development</h3>
+        <p class="desc">Fast, modern, and accessible websites and web apps. Whether it's a landing page or a full-stack product, we build for performance and longevity.</p>
+        <div class="service-tags">
+          <span class="tag">React</span>
+          <span class="tag">Next.js</span>
+          <span class="tag">HTML/CSS</span>
+          <span class="tag">APIs</span>
+        </div>
+      </div>
+
+      <div class="card service-detail-card fade-up fade-up-delay-3">
+        <div class="icon-box">⚙️</div>
+        <h3>Utility Apps</h3>
+        <p class="desc">Purpose-built tools that solve one problem exceptionally well. We specialize in apps that are focused, lightweight, and deliver real value without the bloat.</p>
+        <div class="service-tags">
+          <span class="tag">Productivity</span>
+          <span class="tag">Finance</span>
+          <span class="tag">Automation</span>
+          <span class="tag">Local-First</span>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="sec band-mist" id="stocklore">
-  <div class="wrap app-row flip">
-    <a class="tcard" href="stocklore/" style="--frame:#EC6A35;--frame-ink:#fff;--face:#1C1622" data-reveal>
-      <div class="tc-top"><span class="tc-name">StockLore</span><span class="tc-cost">In development</span></div>
-      <div class="tc-art"><img src="assets/images/stocklore-icon.webp" alt="" style="width:58%;height:auto;border-radius:22%" /></div>
-      <div class="tc-body">
-        <div class="tc-type">iPhone app, card inventory</div>
-        <p class="tc-text">Tracks singles, sealed and every sale, so you see profit after platform fees.</p>
-        <div class="tc-foot"><span>Blueey Labs</span><span>2/3</span></div>
-      </div>
-    </a>
-    <div data-reveal style="--i:1">
-      <h2>StockLore</h2>
-      <p class="lede">Inventory and profit tracking for trading card sellers. Built by people who sell Lorcana every week.</p>
-      <ul class="check-list">
-        <li>Singles and sealed product with what you paid</li>
-        <li>Sales from eBay, Whatnot, TCGPlayer and local deals</li>
-        <li>Real profit after platform fees and shipping</li>
-      </ul>
-      <div class="actions">
-        <a href="stocklore/" class="btn btn-primary">See StockLore</a>
-        <a href="fee-calculator.html" class="btn btn-line">Try the fee calculator</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="services">
-  <div class="wrap">
-    <div class="head" data-reveal>
-      <h2>Need something built?</h2>
-      <p class="lede">We work with small businesses and individuals who want technology done right the first time.</p>
-    </div>
-    <ul class="rows">
-      <li data-reveal><h3>iPhone apps</h3><p>Native apps in Swift and SwiftUI, from the first sketch to App Store review.</p></li>
-      <li data-reveal style="--i:1"><h3>Websites</h3><p>Fast, accessible sites and small web apps you can update yourself, like this one.</p></li>
-      <li data-reveal style="--i:2"><h3>IT help</h3><p>A look at your current setup, practical upgrades, and fixes before problems slow you down.</p></li>
-      <li data-reveal style="--i:3"><h3>Small tools</h3><p>Focused utilities that solve one problem well, without the bloat.</p></li>
-    </ul>
-    <div class="actions" style="margin-top:36px">
-      <a href="contact.html" class="btn btn-ink">Tell us about your project</a>
-    </div>
-  </div>
-</section>
-
+<!-- Footer -->
 <footer>
   <div class="footer-inner">
     <div class="footer-col">
-      <a href="index.html" class="wordmark">blueey<span>/</span><i>labs</i></a>
-      <p class="footer-tag">Apps and trading cards, made in Orlando.</p>
-      <div class="footer-copy"><p>© 2026 Blueey Labs, LLC</p></div>
+      <a href="index.html" class="footer-logo"><img src="assets/images/logo.svg" alt="Blueey Labs" height="24" /></a>
+      <div class="footer-copy">
+        <p>© 2026 Blueey Labs, LLC. All rights reserved.</p>
+        <p style="margin-top:6px;">Made with ❤️ in Florida by Blueey Labs</p>
+      </div>
     </div>
     <div class="footer-col">
-      <span class="footer-col-label">Blueey Labs</span>
+      <span class="footer-col-label">Navigation</span>
       <ul class="footer-links">
-        <li><a href="blufinn/">Blufinn</a></li>
-        <li><a href="stocklore/">StockLore</a></li>
-        <li><a href="fee-calculator.html">Seller fee calculator</a></li>
-        <li><a href="collects.html">Blueey Collects</a></li>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+      <li><a href="collects.html">Collects</a></li>
+        <li><a href="fee-calculator.html">Fee Calculator</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </div>
@@ -157,6 +450,7 @@
     </div>
   </div>
 </footer>
+
 <script src="assets/js/main.js"></script>
 </body>
 </html>

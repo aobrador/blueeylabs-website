@@ -3,219 +3,491 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Blueey Labs: iPhone apps and trading cards from Orlando</title>
-  <meta name="description" content="Blueey Labs makes focused iPhone apps like Blufinn and StockLore, and buys, sells and trades Disney Lorcana cards as Blueey Collects in Orlando, Florida." />
-  <link rel="canonical" href="https://blueeylabs.com/" />
-  <meta name="theme-color" content="#0A1228" />
-  <script>(function(){try{var t=localStorage.getItem('theme');document.documentElement.dataset.theme=(t==='light'?'light':'dark');}catch(e){}document.documentElement.classList.add('js');})();</script>
+  <meta name="google-site-verification" content="KqsFOCeweIw0oXOMxku_s8AOJ8KxTMyEHTatM_EQQfM" />
+  <title>Blueey Labs — Apps, Tools & Trading Cards</title>
+  <meta name="description" content="Blueey Labs is a Florida studio building focused apps like Blufinn and StockLore, and the home of Blueey Collects trading cards." />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon-16.png" />
-  <meta property="og:title" content="Blueey Labs: iPhone apps and trading cards from Orlando" />
-  <meta property="og:description" content="Blueey Labs makes focused iPhone apps like Blufinn and StockLore, and buys, sells and trades Disney Lorcana cards as Blueey Collects in Orlando, Florida." />
-  <meta property="og:image" content="https://blueeylabs.com/assets/images/og-image.png" />
-  <meta property="og:url" content="https://blueeylabs.com/" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="assets/css/style.css" />  <meta name="google-site-verification" content="KqsFOCeweIw0oXOMxku_s8AOJ8KxTMyEHTatM_EQQfM" />
+  <meta property="og:title" content="Blueey Labs — Apps, Tools & Trading Cards" />
+  <meta property="og:description" content="Blueey Labs is a Florida studio building focused apps like Blufinn and StockLore, and the home of Blueey Collects trading cards." />
+  <meta property="og:image" content="assets/images/og-image.png" />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="assets/css/style.css" />
   <style>
-    .hero { padding: 72px 0 40px; overflow: hidden; }
-    .hero .split { grid-template-columns: 7fr 6fr; gap: 24px; }
-    .hero .hand { margin-right: -24px; }
-    .hero h1 { font-size: clamp(3.4rem, 7.4vw, 6.1rem); }
-    @media (min-width: 901px) {
-      .hero .hand .tcard:nth-child(1) { --tx: -120px; }
-      .hero .hand .tcard:nth-child(3) { --tx: 120px; }
-      .hero .hand { left: 30px; }
+    :root {
+      --sl-orange: #F5804A;
+      --sl-purple: #8B6BD9;
+      --sl-gradient: linear-gradient(135deg, #F5804A, #8B6BD9);
     }
-    @media (min-width: 901px) and (max-width: 1180px) {
-      .hero .split { grid-template-columns: 1fr 1fr; }
-      .hero .hand { left: 10px; margin-right: 0; }
-      .hero .hand .tcard { --w: 200px; }
-      .hero .hand .tcard:nth-child(1) { --tx: -86px; }
-      .hero .hand .tcard:nth-child(3) { --tx: 86px; }
+
+    /* ── Hero ── */
+    .hero { padding: 150px 24px 90px; position: relative; z-index: 1; }
+    .hero-content {
+      max-width: 1160px; margin: 0 auto; position: relative; z-index: 1;
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center;
     }
-    .hero h1 { margin-bottom: 26px; }
-    .hero .lede { margin-bottom: 34px; }
-
-    .bf-visual { position: relative; padding: 0 0 40px 0; }
-    .bf-phone {
-      width: min(320px, 72%); border-radius: 38px; border: 1px solid var(--rule);
-      box-shadow: 0 30px 60px -28px var(--shadow);
+    .hero-eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 28px; }
+    .hero-eyebrow-line { width: 40px; height: 2px; background: var(--gradient); border-radius: 2px; }
+    .hero-eyebrow-text {
+      font-size: 0.82rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cyan);
     }
-    .bf-watch {
-      position: absolute; right: 4%; bottom: 0; width: min(190px, 40%); border-radius: 46px;
-      border: 8px solid #111; z-index: 1; box-shadow: 0 24px 50px -20px rgba(13, 26, 54, 0.6);
+    .hero h1 { margin-bottom: 24px; min-height: 2.4em; }
+    .hero-sub { font-size: 1.12rem; max-width: 520px; margin-bottom: 36px; line-height: 1.7; }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    /* ── Hero visual: three floating tiles ── */
+    .hero-visual { position: relative; height: 400px; }
+    .tile {
+      position: absolute; display: block; border-radius: 24%;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.08);
+      animation: tileFloat 9s ease-in-out infinite;
+      translate: calc(var(--px, 0) * var(--d, 20) * 1px) calc(var(--py, 0) * var(--d, 20) * 1px);
+      transition: filter 0.25s ease, translate 0.5s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .bf-copy h2 { margin-bottom: 18px; color: var(--ink); }
-    .bf-copy .lede { margin-bottom: 26px; }
-    .facts { list-style: none; margin: 0 0 32px; border-top: 1px solid var(--rule); }
-    .facts li { padding: 13px 0; border-bottom: 1px solid var(--rule); color: var(--ink); font-weight: 500; }
-    .money { color: var(--money); font-weight: 700; }
+    .tile:hover { filter: brightness(1.12); }
+    .tile img { width: 100%; height: 100%; display: block; border-radius: inherit; }
+    .tile-blufinn { width: 190px; height: 190px; top: 20px; left: 8%; --r: -8deg; --d: 34; }
+    .tile-stocklore { width: 170px; height: 170px; top: 150px; right: 4%; --r: 9deg; --d: -26; animation-delay: -3s; }
+    .tile-collects {
+      width: 130px; height: 130px; bottom: 6px; left: 22%; --r: -4deg; --d: 52; animation-delay: -6s;
+      border-radius: 50%; background: var(--gradient); padding: 3px;
+    }
+    .tile-collects span {
+      width: 100%; height: 100%; border-radius: 50%; background: var(--bg-base);
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .tile-collects img { width: 80%; height: 80%; object-fit: contain; mix-blend-mode: screen; border-radius: 0; }
+    @keyframes tileFloat {
+      0%, 100% { transform: rotate(var(--r)) translateY(0); }
+      50% { transform: rotate(var(--r)) translateY(-14px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .tile { animation: none; transform: rotate(var(--r)); }
+    }
 
-    .sl { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: end; }
-    .sl h2 { color: #fff; }
-    .sl .actions { margin-top: 28px; }
+    /* ── Sections ── */
+    .block { padding: 90px 24px; }
+    .block .section-header { margin-bottom: 48px; }
 
-    .collects h2 { margin-bottom: 18px; }
-    .collects .lede { color: var(--ink); margin-bottom: 30px; }
-    .buy-list { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 32px; }
-    .buy-list li { background: rgba(13, 26, 54, 0.08); border-radius: 999px; padding: 7px 14px; font-weight: 600; font-size: 0.95rem; }
-    .shops { margin-top: 30px; font-size: 0.98rem; color: #3D3418; }
-    .shops a { font-weight: 600; color: var(--ink); }
+    /* ── App cards ── */
+    .apps-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .app-card {
+      position: relative; overflow: hidden; border-radius: 24px; padding: 40px;
+      background: rgba(10, 22, 40, 0.6); border: 1px solid rgba(37, 99, 235, 0.28);
+      display: flex; flex-direction: column;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .app-card::after {
+      content: ''; position: absolute; top: -120px; right: -120px; width: 360px; height: 360px;
+      background: radial-gradient(circle, rgba(0,196,255,0.12) 0%, transparent 70%); pointer-events: none;
+    }
+    .app-card:hover { transform: translateY(-4px); box-shadow: 0 20px 60px rgba(37,99,235,0.2); border-color: rgba(0,196,255,0.4); }
+    .app-card.stocklore { border-color: rgba(245, 128, 74, 0.28); background: rgba(28, 18, 22, 0.6); }
+    .app-card.stocklore::after { background: radial-gradient(circle, rgba(245,128,74,0.14) 0%, transparent 70%); }
+    .app-card.stocklore:hover { box-shadow: 0 20px 60px rgba(245,128,74,0.16); border-color: rgba(245,128,74,0.5); }
 
+    .app-top { display: flex; align-items: center; gap: 20px; margin-bottom: 22px; }
+    .app-top img { width: 84px; height: 84px; border-radius: 20px; box-shadow: 0 12px 40px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.08); }
+    .app-top h3 { font-size: 1.8rem; margin-top: 8px; }
+    .stocklore .app-top h3 span {
+      background: var(--sl-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .badge-warm { background: rgba(245,128,74,0.12); color: #FF9E70; border: 1px solid rgba(245,128,74,0.25); }
+    .app-tagline { font-size: 1.05rem; color: var(--text-primary); font-weight: 600; margin-bottom: 10px; }
+    .app-desc { font-size: 0.95rem; line-height: 1.7; margin-bottom: 22px; }
+    .app-points { list-style: none; display: grid; gap: 10px; margin-bottom: 30px; }
+    .app-points li { display: flex; gap: 10px; align-items: flex-start; font-size: 0.9rem; color: var(--text-secondary); }
+    .app-points li::before {
+      content: '✓'; flex-shrink: 0; width: 20px; height: 20px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; font-size: 0.68rem; margin-top: 1px;
+      color: var(--cyan); background: rgba(0,196,255,0.14); border: 1px solid rgba(0,196,255,0.3);
+    }
+    .stocklore .app-points li::before { color: #FF9E70; background: rgba(245,128,74,0.14); border-color: rgba(245,128,74,0.3); }
+    .app-actions { margin-top: auto; display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-warm { background: var(--sl-gradient); color: #fff; box-shadow: 0 4px 24px rgba(245,128,74,0.3); }
+    .btn-warm:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(245,128,74,0.45); }
+
+    /* ── Collects band ── */
+    .collects-card {
+      max-width: 1160px; margin: 0 auto; border-radius: 24px; padding: 56px;
+      background: linear-gradient(135deg, rgba(37,99,235,0.16), rgba(0,196,255,0.05));
+      border: 1px solid rgba(37,99,235,0.32);
+      display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center;
+      position: relative; overflow: hidden;
+    }
+    .collects-card h2 { margin-bottom: 14px; }
+    .collects-card .desc { font-size: 1.02rem; line-height: 1.75; max-width: 520px; margin-bottom: 28px; }
+    .collects-card .desc strong { color: var(--cyan); }
+    .collects-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
+    .platforms { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 0.8rem; color: var(--text-muted); }
+    .platforms a {
+      width: 40px; height: 40px; border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center;
+      transition: transform 0.2s ease;
+    }
+    .platforms a:hover { transform: translateY(-3px); }
+    .platforms img { width: 100%; height: 100%; display: block; object-fit: cover; }
+    .platforms .pad { background: #fff; }
+    .platforms .pad img { object-fit: contain; padding: 4px; }
+    .platforms .ig { background: linear-gradient(135deg,#833ab4 0%,#fd1d1d 50%,#fcb045 100%); }
+    .platforms .ig svg { width: 20px; height: 20px; }
+
+    /* Fanned cards: dealt out on scroll, holographic on hover */
+    .fan {
+      position: relative; width: 300px; height: 280px;
+      transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--fs, 1));
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .fan i {
+      position: absolute; left: 50%; bottom: 10px; width: 150px; height: 210px; margin-left: -75px;
+      border-radius: 12px; transform-origin: 50% 110%; overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.16);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.45);
+      transform: translateY(60px) rotate(0deg) scale(0.9); opacity: 0;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+    }
+    .fan i::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(115deg, transparent 22%, rgba(255,90,190,0.6) 36%, rgba(90,220,255,0.6) 45%, rgba(130,255,170,0.55) 53%, rgba(255,230,100,0.55) 61%, transparent 78%);
+      background-size: 260% 260%;
+      background-position: var(--hx, 50%) var(--hy, 50%);
+      mix-blend-mode: screen; opacity: var(--ho, 0);
+      transition: opacity 0.45s ease; pointer-events: none;
+    }
+    .fan i:nth-child(1) { background: linear-gradient(160deg, #1E3A8A, #0B1B3F); transition-delay: 0.15s; }
+    .fan i:nth-child(2) { background: linear-gradient(160deg, #2563EB, #123075); transition-delay: 0.27s; }
+    .fan i:nth-child(3) { background: linear-gradient(160deg, #0EA5E9, #164E8A); transition-delay: 0.39s; }
+    .fan i:nth-child(4) {
+      background: var(--bg-base); border: 2px solid rgba(0,196,255,0.55); transition-delay: 0.51s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .fan i:nth-child(4) img { width: 72%; mix-blend-mode: screen; }
+    .collects-card.visible .fan i { opacity: 1; }
+    .collects-card.visible .fan i:nth-child(1) { transform: rotate(-22deg); }
+    .collects-card.visible .fan i:nth-child(2) { transform: rotate(-8deg); }
+    .collects-card.visible .fan i:nth-child(3) { transform: rotate(6deg); }
+    .collects-card.visible .fan i:nth-child(4) { transform: rotate(20deg); }
+    @media (hover: hover) {
+      .collects-card.visible:hover .fan i { transition-delay: 0s; transition-duration: 0.45s; }
+      .collects-card.visible:hover .fan i:nth-child(1) { transform: rotate(-28deg); }
+      .collects-card.visible:hover .fan i:nth-child(2) { transform: rotate(-11deg); }
+      .collects-card.visible:hover .fan i:nth-child(3) { transform: rotate(8deg); }
+      .collects-card.visible:hover .fan i:nth-child(4) { transform: rotate(26deg); }
+    }
+    @media (hover: none) {
+      .collects-card.visible .fan i::after { opacity: 0.45; animation: holoSweep 6s ease-in-out infinite alternate; }
+    }
+    @keyframes holoSweep { from { background-position: 0% 0%; } to { background-position: 100% 100%; } }
+
+    /* ── Services (compact) ── */
+    .services-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .svc { position: relative; padding: 24px; border-radius: 16px; background: var(--bg-card); border: 1px solid var(--border); transition: border-color 0.25s ease; }
+    .svc:hover { border-color: var(--border-hover); }
+    .svc .icon-box { width: 44px; height: 44px; font-size: 1.2rem; margin-bottom: 14px; }
+    .svc h3 { font-size: 1rem; margin-bottom: 6px; }
+    .svc p { font-size: 0.85rem; line-height: 1.6; }
+    .services-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 36px; }
+    .services-head p { max-width: 480px; margin-top: 12px; }
+
+    /* ── CTA ── */
+    .cta-section { padding: 20px 24px 100px; text-align: center; }
+    .cta-inner { max-width: 600px; margin: 0 auto; }
+    .cta-inner h2 { margin-bottom: 16px; }
+    .cta-inner p { margin-bottom: 32px; }
+    .cta-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+    @media (max-width: 960px) {
+      .hero { padding: 120px 24px 60px; }
+      .hero-content { grid-template-columns: 1fr; gap: 24px; }
+      .hero-visual { height: 300px; max-width: 420px; width: 100%; margin: 0 auto; }
+      .tile-blufinn { width: 150px; height: 150px; top: 10px; left: 4%; }
+      .tile-stocklore { width: 132px; height: 132px; top: 110px; right: 4%; }
+      .tile-collects { width: 104px; height: 104px; left: 26%; }
+      .apps-grid { grid-template-columns: 1fr; }
+      .collects-card { grid-template-columns: 1fr; padding: 40px 28px; gap: 16px; }
+      .fan { order: -1; margin: 0 auto; --fs: 0.8; height: 240px; }
+      .services-row { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 520px) {
+      .block { padding: 64px 16px; }
+      .app-card { padding: 28px 22px; }
+      .app-top img { width: 68px; height: 68px; border-radius: 16px; }
+      .app-top h3 { font-size: 1.5rem; }
+      .services-row { grid-template-columns: 1fr; }
+      .hero h1 { min-height: 3.6em; }
+    }
+    /* A look inside Blufinn */
+    .peek-card {
+      position: relative; display: grid; grid-template-columns: 1fr 1.05fr; gap: 40px; align-items: center;
+      padding: 56px; border-radius: 28px; overflow: hidden;
+      background: radial-gradient(600px 380px at 85% 30%, rgba(37, 99, 235, 0.22), transparent 70%), radial-gradient(420px 300px at 100% 100%, rgba(0, 196, 255, 0.12), transparent 70%), var(--bg-card);
+      border: 1px solid var(--border);
+    }
+    .peek-copy h2 { margin: 6px 0 16px; }
+    .peek-copy .desc { max-width: 440px; }
+    .peek-stat { margin: 26px 0 28px; padding-left: 16px; border-left: 3px solid #34D399; }
+    .peek-stat strong { display: block; font-size: clamp(2.4rem, 5vw, 3.2rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: #34D399; font-variant-numeric: tabular-nums; }
+    .peek-stat span { display: block; margin-top: 6px; font-size: 0.9rem; color: var(--text-secondary); }
+    .peek-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .peek-note { margin-top: 18px; font-size: 0.78rem; color: var(--text-muted); }
+    .phone-fan { position: relative; height: 460px; perspective: 1200px; }
+    .phone-fan { transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); transform-style: preserve-3d; }
+    .pf, .pf-watch { height: auto; position: absolute; border-radius: 30px; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.06); transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease; }
+    .pf { width: 180px; top: 20px; left: 50%; margin-left: -90px; }
+    .pf-1 { transform: translateX(-92px) translateY(26px) rotate(-11deg); opacity: 0.85; }
+    .pf-3 { transform: translateX(92px) translateY(26px) rotate(11deg); opacity: 0.85; }
+    .pf-2 { transform: translateY(-6px); z-index: 2; box-shadow: 0 40px 80px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.08), 0 0 80px -10px rgba(37, 99, 235, 0.55); }
+    .pf-watch { width: 104px; border-radius: 28px; border: 6px solid #1B2335; right: 0; bottom: 0; z-index: 3; }
+    .peek-card:hover .pf-1 { transform: translateX(-112px) translateY(32px) rotate(-14deg); opacity: 1; }
+    .peek-card:hover .pf-3 { transform: translateX(112px) translateY(32px) rotate(14deg); opacity: 1; }
+    .peek-card:hover .pf-2 { transform: translateY(-16px); }
+    .phone-fan .pf { animation: fanIn 1s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @keyframes fanIn { from { opacity: 0; translate: 0 60px; } }
+    .pf-1 { animation-delay: 0.1s !important; } .pf-3 { animation-delay: 0.2s !important; } .pf-2 { animation-delay: 0.3s !important; }
     @media (max-width: 900px) {
-      .hero { padding-top: 48px; }
-      .hero .split { grid-template-columns: 1fr; gap: 8px; }
-      .sl { grid-template-columns: 1fr; gap: 24px; }
-      .bf-visual { max-width: 460px; }
+      .peek-card { grid-template-columns: 1fr; padding: 32px 22px; gap: 10px; }
+      .phone-fan { height: 400px; }
+      .pf { width: 160px; margin-left: -80px; }
+      .pf-1 { transform: translateX(-84px) translateY(24px) rotate(-12deg); }
+      .pf-3 { transform: translateX(84px) translateY(24px) rotate(12deg); }
+      .pf-watch { width: 92px; right: 2%; }
     }
-  </style>
+    @media (prefers-reduced-motion: reduce) { .phone-fan .pf { animation: none; } }
+</style>
 </head>
 <body>
+
+<!-- Navigation -->
 <nav>
   <div class="nav-inner">
-    <a href="index.html" class="wordmark" aria-label="Blueey Labs home">blueey<span>/</span><i>labs</i></a>
+    <a href="index.html" class="nav-logo"><img src="assets/images/logo.svg" alt="Blueey Labs" height="28" /></a>
     <ul class="nav-links">
-      <li><a href="products.html">Apps</a></li>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
       <li><a href="collects.html">Collects</a></li>
-      <li><a href="contact.html">Contact</a></li>
+      <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
     </ul>
-    <button class="theme-toggle" type="button" aria-label="Switch to dark mode">
-      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
-      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
+    <button class="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
     </button>
-    <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
   </div>
 </nav>
 
-<header class="band-cobalt hero">
-  <div class="wrap split">
+<!-- Hero -->
+<section class="hero">
+  <div class="orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="hero-content">
     <div>
-      <h1 data-type data-type-speed="42">Apps for your money. Cards for your binder.</h1>
-      <p class="lede">Blueey Labs is a small studio in Orlando, Florida. We make focused iPhone apps, and as Blueey Collects we buy, sell and trade Disney Lorcana cards.</p>
-      <div class="actions">
-        <a href="blufinn/" class="btn btn-gold">Meet Blufinn</a>
-        <a href="collects.html#sell" class="btn btn-line">Sell us your cards</a>
+      <div class="hero-eyebrow fade-up">
+        <span class="hero-eyebrow-line"></span>
+        <span class="hero-eyebrow-text">Apps · Tools · Trading Cards</span>
+      </div>
+      <h1 class="fade-up fade-up-delay-1">
+        Built for<br>
+        <span class="gradient-text typewriter-wrap"><span id="typewriter">your money.</span><span class="cursor"></span></span>
+      </h1>
+      <p class="hero-sub fade-up fade-up-delay-2">
+        A small Florida studio making focused apps like Blufinn and StockLore. Also the home of Blueey Collects, where we buy, sell and trade cards.
+      </p>
+      <div class="hero-actions fade-up fade-up-delay-3">
+        <a href="#apps" class="btn btn-primary">See the Apps</a>
+        <a href="collects.html" class="btn btn-ghost">Blueey Collects →</a>
       </div>
     </div>
-    <div class="hand" aria-label="Blueey Labs products">
-      <a class="tcard" href="blufinn/" style="--frame:#FFFFFF;--face:#F2F1EC">
-        <div class="tc-top"><span class="tc-name">Blufinn</span><span class="tc-cost">Coming soon</span></div>
-        <div class="tc-art"><img class="fill" src="assets/images/blufinn/01-home.jpg" alt="" style="object-position:50% 12%" /></div>
-        <div class="tc-body">
-          <div class="tc-type">iPhone app, money planner</div>
-          <p class="tc-text">Shows what's safe to spend from your paycheck after every bill and card payment.</p>
-          <div class="tc-foot"><span>Blueey Labs</span><span>1/3</span></div>
+    <div class="hero-visual fade-up fade-up-delay-2" aria-hidden="true">
+      <a href="blufinn/" class="tile tile-blufinn" tabindex="-1"><img src="assets/images/blufinn-icon.webp" alt="" /></a>
+      <a href="stocklore/" class="tile tile-stocklore" tabindex="-1"><img src="assets/images/stocklore-icon.webp" alt="" /></a>
+      <a href="collects.html" class="tile tile-collects" tabindex="-1"><span><img src="assets/images/blueey-collects-logo.webp" alt="" /></span></a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- Apps -->
+<section class="block" id="apps">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="section-label">Our Apps</div>
+      <h2>Tools that do one job<br>really well.</h2>
+      <p>Private, focused apps for your money and your inventory.</p>
+    </div>
+
+    <div class="apps-grid">
+      <article class="app-card glow fade-up">
+        <div class="app-top">
+          <img src="assets/images/blufinn-icon.webp" alt="Blufinn app icon" />
+          <div>
+            <span class="badge badge-cyan"><span class="badge-dot"></span>Coming Soon · iOS</span>
+            <h3><span class="gradient-text">Blufinn</span></h3>
+          </div>
         </div>
-      </a>
-      <a class="tcard" href="stocklore/" style="--frame:#EC6A35;--frame-ink:#fff;--face:#1C1622">
-        <div class="tc-top"><span class="tc-name">StockLore</span><span class="tc-cost">In development</span></div>
-        <div class="tc-art"><img src="assets/images/stocklore-icon.webp" alt="" style="width:58%;height:auto;border-radius:22%" /></div>
-        <div class="tc-body">
-          <div class="tc-type">iPhone app, card inventory</div>
-          <p class="tc-text">Tracks singles, sealed and every sale, so you see profit after platform fees.</p>
-          <div class="tc-foot"><span>Blueey Labs</span><span>2/3</span></div>
+        <p class="app-tagline">Know what's due. Know what's left.</p>
+        <p class="app-desc">A private, local-first money planner for credit cards, recurring bills, budgets and paychecks.</p>
+        <ul class="app-points">
+          <li>Track card due dates, bills and subscriptions in one place</li>
+          <li>Plan what each paycheck needs to cover</li>
+          <li>No bank connection. Your data stays with you, not on our servers</li>
+        </ul>
+        <div class="app-actions">
+          <a href="blufinn/" class="btn btn-primary">Learn More</a>
+          <a href="contact.html" class="btn btn-outline">Get Notified</a>
         </div>
-      </a>
-      <a class="tcard" href="collects.html" style="--frame:#FFC845;--face:#0D1A36">
-        <div class="tc-top"><span class="tc-name">Collects</span><span class="tc-cost">Buying now</span></div>
-        <div class="tc-art"><img src="assets/images/blueey-collects-logo.webp" alt="" style="width:74%;height:auto;mix-blend-mode:screen" /></div>
-        <div class="tc-body">
-          <div class="tc-type">Card shop, Disney Lorcana</div>
-          <p class="tc-text">Buys collections, sells singles and sealed, and goes live on Whatnot every week.</p>
-          <div class="tc-foot"><span>Blueey Labs</span><span>3/3</span></div>
+      </article>
+
+      <article class="app-card stocklore glow glow-warm fade-up fade-up-delay-1" data-tone="warm">
+        <div class="app-top">
+          <img src="assets/images/stocklore-icon.webp" alt="StockLore app icon" />
+          <div>
+            <span class="badge badge-warm"><span class="badge-dot"></span>In Development</span>
+            <h3><span>StockLore</span></h3>
+          </div>
         </div>
-      </a>
+        <p class="app-tagline">Know your inventory. Know your profit.</p>
+        <p class="app-desc">Helps trading-card sellers and collectors track singles and sealed product, cost of goods, and every sale, so you know your real profit after fees.</p>
+        <ul class="app-points">
+          <li>Singles and sealed product in one inventory</li>
+          <li>Track every sale from eBay, Whatnot, TCGPlayer and local deals</li>
+          <li>See COGS and real profit after platform fees</li>
+        </ul>
+        <div class="app-actions">
+          <a href="stocklore/" class="btn btn-warm">Learn More</a>
+          <a href="contact.html" class="btn btn-ghost">Get Notified</a>
+        </div>
+      </article>
     </div>
   </div>
-</header>
+</section>
 
-<section class="sec">
-  <div class="wrap split flip">
-    <div class="bf-visual" data-reveal>
-      <img class="bf-phone only-light" src="assets/images/blufinn/01-home.jpg" width="598" height="1300" alt="Blufinn Home showing $632.05 safe to spend from a paycheck, budget left and bills due before payday, with sample data." />
-      <img class="bf-phone only-dark" src="assets/images/blufinn/02-paycheck-dark.jpg" width="598" height="1300" alt="Blufinn Paycheck screen in dark mode: $632.05 left after planned payments, with sample data." loading="lazy" />
-      <img class="bf-watch" src="assets/images/blufinn/watch-01-next-card.jpg" width="422" height="514" alt="Blufinn on Apple Watch: next card due in 2 days, with a Mark Paid button." />
-    </div>
-    <div class="bf-copy" data-reveal style="--i:1">
-      <h2>Know what's safe to spend before payday.</h2>
-      <p class="lede">Blufinn is a money planner for credit cards, bills and paychecks. You enter what you owe, and it shows what each paycheck has to cover and what's left.</p>
-      <ul class="facts">
-        <li>Safe to spend: <span class="money" data-count="632.05">$632.05</span>, 11 days to payday</li>
-        <li>Card due dates, autopay and subscriptions in one list</li>
-        <li>No bank login. Your data stays on your devices and iCloud</li>
-        <li>On iPhone, iPad and Apple Watch</li>
-      </ul>
-      <div class="actions">
-        <a href="blufinn/" class="btn btn-primary">See how Blufinn works</a>
+<!-- A look inside Blufinn -->
+<section class="block" id="inside-blufinn" style="padding-top: 10px;">
+  <div class="container">
+    <div class="peek-card glow fade-up">
+      <div class="peek-copy">
+        <div class="section-label">A look inside Blufinn</div>
+        <h2>Know what's safe<br><span class="gradient-text">to spend.</span></h2>
+        <p class="desc">Blufinn takes your paycheck, subtracts the bills and card payments it has to cover, and shows what's left until the next one. No bank login, just the numbers you enter.</p>
+        <div class="peek-stat">
+          <strong data-count="632.05">$632.05</strong>
+          <span>safe to spend from Sam's paycheck, 11 days to payday</span>
+        </div>
+        <div class="peek-actions">
+          <a href="blufinn/#screenshots" class="btn btn-primary">See the screens</a>
+          <a href="blufinn/" class="btn btn-ghost">About Blufinn</a>
+        </div>
+        <p class="peek-note">Sample data. Blufinn is coming soon for iPhone, iPad and Apple Watch.</p>
+      </div>
+      <div class="phone-fan" aria-hidden="true">
+        <img class="pf pf-1" src="assets/images/blufinn/03-cards-dark.jpg" alt="" width="598" height="1300" loading="lazy" />
+        <img class="pf pf-3" src="assets/images/blufinn/05-recurring-dark.jpg" alt="" width="598" height="1300" loading="lazy" />
+        <img class="pf pf-2" src="assets/images/blufinn/02-paycheck-dark.jpg" alt="" width="598" height="1300" loading="lazy" />
+        <img class="pf-watch" src="assets/images/blufinn/watch-01-next-card.jpg" alt="" width="422" height="514" loading="lazy" />
       </div>
     </div>
   </div>
 </section>
 
-<section class="band-ink sec-tight">
-  <div class="wrap sl">
-    <div data-reveal>
-      <h2>Next up: StockLore.</h2>
+<!-- Blueey Collects -->
+<section class="block" id="collects" style="padding-top: 10px;">
+  <div class="collects-card fade-up" data-holo>
+    <div>
+      <div class="section-label">Blueey Collects</div>
+      <h2>Cards are the<br><span class="gradient-text">other half of us.</span></h2>
+      <p class="desc">
+        Lorcana collector based in Orlando. We collect, buy, sell and trade, with live shows every week on Whatnot.
+        <strong>Always buying</strong>, so if you have a collection to sell, send it our way.
+      </p>
+      <div class="collects-actions">
+        <a href="collects.html#sell" class="btn btn-primary">Sell Me Your Collection</a>
+        <a href="collects.html" class="btn btn-ghost">Visit Blueey Collects</a>
+      </div>
+      <div class="platforms">
+        <span>Find us on</span>
+        <a class="ig" href="https://www.instagram.com/blueeycollects/" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" stroke="white" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="white" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.5" fill="white"/></svg>
+        </a>
+        <a href="https://www.whatnot.com/user/blueeytv/shows" target="_blank" rel="noopener" aria-label="Whatnot"><img src="assets/images/whatnot-logo.webp" alt="" /></a>
+        <a class="pad" href="https://www.tcgplayer.com/sellers/Blueey-Labs/9c25921c" target="_blank" rel="noopener" aria-label="TCGPlayer"><img src="assets/images/tcgplayer-logo.webp" alt="" /></a>
+        <a class="pad" href="https://ebay.io/m/PekpHV" target="_blank" rel="noopener" aria-label="eBay"><img src="assets/images/ebay-logo.webp" alt="" style="padding:0;object-fit:cover;" /></a>
+      </div>
     </div>
-    <div data-reveal style="--i:1">
-      <p class="lede">An inventory app for card sellers. It tracks what you paid for singles and sealed product, records every sale from eBay, Whatnot, TCGPlayer and local deals, and shows your profit after platform fees.</p>
-      <div class="actions">
-        <a href="stocklore/" class="btn btn-line">About StockLore</a>
-        <a href="fee-calculator.html" class="btn btn-gold">Try the free fee calculator</a>
+    <div class="fan" aria-hidden="true">
+      <i></i><i></i><i></i><i><img src="assets/images/blueey-collects-logo.webp" alt="" /></i>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- Services -->
+<section class="block">
+  <div class="container">
+    <div class="services-head fade-up">
+      <div>
+        <div class="section-label">Services</div>
+        <h2>Need something built?</h2>
+        <p>We also take on client work: apps, websites and IT help for small businesses.</p>
+      </div>
+      <a href="contact.html" class="btn btn-outline">Start a Project</a>
+    </div>
+    <div class="services-row">
+      <div class="svc glow fade-up">
+        <div class="icon-box">📱</div>
+        <h3>App Development</h3>
+        <p>iOS and cross-platform apps, from idea to the App Store.</p>
+      </div>
+      <div class="svc glow fade-up fade-up-delay-1">
+        <div class="icon-box">🌐</div>
+        <h3>Web Development</h3>
+        <p>Fast, modern websites and web apps that are easy to run.</p>
+      </div>
+      <div class="svc glow fade-up fade-up-delay-2">
+        <div class="icon-box">💻</div>
+        <h3>IT Consulting</h3>
+        <p>Practical tech guidance, setup and support.</p>
+      </div>
+      <div class="svc glow fade-up fade-up-delay-3">
+        <div class="icon-box">⚙️</div>
+        <h3>Utility Apps</h3>
+        <p>Small custom tools that solve one specific problem.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="band-gold sec collects" id="collects">
-  <div class="wrap">
-    <div style="max-width:44rem" data-reveal>
-      <h2>Selling a Lorcana collection? We're buying.</h2>
-      <p class="lede">Send photos or a list on Instagram and get an offer. No minimum, no obligation. Meet up in Orlando or ship it.</p>
-      <ul class="buy-list">
-        <li>Singles</li><li>Sealed boxes</li><li>Binders</li><li>Bulk lots</li><li>Whole collections</li>
-      </ul>
-      <div class="actions">
-        <a href="https://ig.me/m/blueeycollects" target="_blank" rel="noopener" class="btn btn-ink">Message @blueeycollects</a>
-        <a href="collects.html#sell" class="btn btn-line">How selling works</a>
-      </div>
-      <p class="shops">Buying instead? Find our cards on <a href="https://www.whatnot.com/user/blueeytv/shows" target="_blank" rel="noopener">Whatnot</a>, <a href="https://www.tcgplayer.com/sellers/Blueey-Labs/9c25921c" target="_blank" rel="noopener">TCGPlayer</a> and <a href="https://ebay.io/m/PekpHV" target="_blank" rel="noopener">eBay</a>.</p>
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <div class="section-label fade-up">Get In Touch</div>
+    <h2 class="fade-up">Got a project or a collection?</h2>
+    <p class="fade-up fade-up-delay-1">Tell us about the thing you want built, or the cards you want to sell.</p>
+    <div class="cta-actions fade-up fade-up-delay-2">
+      <a href="contact.html" class="btn btn-primary">Contact Blueey Labs</a>
+      <a href="https://ig.me/m/blueeycollects" target="_blank" rel="noopener" class="btn btn-ghost">DM Blueey Collects</a>
     </div>
   </div>
 </section>
 
-<section class="sec">
-  <div class="wrap">
-    <div class="head" data-reveal>
-      <h2>We build for other people too.</h2>
-      <p class="lede">Small businesses come to us for apps, websites and everyday IT help.</p>
-    </div>
-    <ul class="rows">
-      <li data-reveal><h3>iPhone apps</h3><p>From the first sketch to the App Store, built in Swift and SwiftUI.</p></li>
-      <li data-reveal style="--i:1"><h3>Websites</h3><p>Fast, simple sites you can update yourself, like this one.</p></li>
-      <li data-reveal style="--i:2"><h3>IT help</h3><p>Setup, troubleshooting and practical advice for your computers and accounts.</p></li>
-    </ul>
-    <div class="actions" style="margin-top:36px">
-      <a href="contact.html" class="btn btn-ink">Tell us about your project</a>
-    </div>
-  </div>
-</section>
-
+<!-- Footer -->
 <footer>
   <div class="footer-inner">
     <div class="footer-col">
-      <a href="index.html" class="wordmark">blueey<span>/</span><i>labs</i></a>
-      <p class="footer-tag">Apps and trading cards, made in Orlando.</p>
-      <div class="footer-copy"><p>© 2026 Blueey Labs, LLC</p></div>
+      <a href="index.html" class="footer-logo"><img src="assets/images/logo.svg" alt="Blueey Labs" height="24" /></a>
+      <div class="footer-copy">
+        <p>© 2026 Blueey Labs, LLC. All rights reserved.</p>
+        <p style="margin-top:6px;">Made with ❤️ in Florida by Blueey Labs</p>
+      </div>
     </div>
     <div class="footer-col">
-      <span class="footer-col-label">Blueey Labs</span>
+      <span class="footer-col-label">Navigation</span>
       <ul class="footer-links">
-        <li><a href="blufinn/">Blufinn</a></li>
-        <li><a href="stocklore/">StockLore</a></li>
-        <li><a href="fee-calculator.html">Seller fee calculator</a></li>
-        <li><a href="collects.html">Blueey Collects</a></li>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+      <li><a href="collects.html">Collects</a></li>
+        <li><a href="fee-calculator.html">Fee Calculator</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </div>
@@ -230,6 +502,7 @@
     </div>
   </div>
 </footer>
+
 <script src="assets/js/main.js"></script>
 </body>
 </html>

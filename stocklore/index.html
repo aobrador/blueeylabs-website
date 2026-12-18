@@ -3,177 +3,174 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StockLore: inventory and profit tracking for trading card sellers | Blueey Labs</title>
+  <title>StockLore — Inventory & Profit Tracking for Trading Cards | Blueey Labs</title>
   <meta name="description" content="StockLore helps trading-card sellers and collectors track singles and sealed product, cost of goods, and every sale across eBay, Whatnot, TCGPlayer and local deals, so you know your real profit after fees." />
-  <link rel="canonical" href="https://blueeylabs.com/stocklore/" />
-  <meta name="theme-color" content="#0A1228" />
-  <script>(function(){try{var t=localStorage.getItem('theme');document.documentElement.dataset.theme=(t==='light'?'light':'dark');}catch(e){}document.documentElement.classList.add('js');})();</script>
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="../assets/images/favicon-16.png" />
-  <meta property="og:title" content="StockLore: inventory and profit tracking for trading card sellers | Blueey Labs" />
+  <meta property="og:title" content="StockLore — Inventory & Profit Tracking for Trading Cards | Blueey Labs" />
   <meta property="og:description" content="StockLore helps trading-card sellers and collectors track singles and sealed product, cost of goods, and every sale across eBay, Whatnot, TCGPlayer and local deals, so you know your real profit after fees." />
   <meta property="og:image" content="https://blueeylabs.com/assets/images/og-image.png" />
-  <meta property="og:url" content="https://blueeylabs.com/stocklore/" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="../assets/css/style.css" />
   <link rel="stylesheet" href="../assets/css/app-page.css" />
   <style>
-    .sl-hero .tcard { --w: 270px; margin: 0 auto; --rot: -5deg; --tx: 0px; --ty: 0px; transform: rotate(-5deg); animation: deal 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both; }
-    .band-ink .btn-primary { background: var(--ember); }
-    .band-ink .btn-primary:hover { background: #C9521F; }
-    .fee-teaser { display: grid; grid-template-columns: 6fr 5fr; gap: 64px; align-items: center; }
-    .fee-teaser h2 { margin-bottom: 16px; }
-    .fee-teaser .actions { margin-top: 26px; }
-    .fee-fine { font-size: 0.85rem; color: var(--ink-faint); margin-top: 12px; }
-    .fee-mini { background: var(--paper); border: 1px solid var(--rule); border-radius: 20px; padding: 28px; box-shadow: 0 30px 60px -36px var(--shadow); }
-    .fee-mini label { display: block; font-weight: 600; font-size: 0.95rem; margin-bottom: 8px; color: var(--ink); }
-    .fee-mini-input { position: relative; margin-bottom: 22px; }
-    .fee-mini-input span { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--ink-faint); font-family: var(--display); font-weight: 800; font-size: 1.8rem; }
+    .fee-teaser { align-items: stretch; }
+    .fee-fine { font-size: 0.76rem !important; color: var(--text-muted); margin-top: 12px; line-height: 1.5 !important; }
+    .fee-mini {
+      background: rgba(10, 15, 28, 0.55); border: 1px solid var(--border); border-radius: 18px; padding: 24px;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .fee-mini label { font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 8px; }
+    .fee-mini-input { position: relative; margin-bottom: 20px; }
+    .fee-mini-input span { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-weight: 700; font-size: 1.3rem; }
     .fee-mini-input input {
-      width: 100%; font-family: var(--display); font-weight: 800; font-size: 2.4rem; color: var(--ink); background: var(--mist);
-      border: 1.5px solid var(--rule); border-radius: 12px; padding: 6px 14px 6px 40px; font-variant-numeric: tabular-nums; -moz-appearance: textfield; appearance: textfield;
+      width: 100%; font: inherit; font-size: 1.6rem; font-weight: 800; color: var(--text-primary);
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 14px 10px 36px; font-variant-numeric: tabular-nums; -moz-appearance: textfield; appearance: textfield;
     }
     .fee-mini-input input::-webkit-outer-spin-button, .fee-mini-input input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-    .fee-mini-input input:focus { outline: none; border-color: var(--ember); box-shadow: 0 0 0 4px var(--accent-soft); }
-    .fee-rows { display: grid; gap: 16px; }
-    .fee-row { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: baseline; color: var(--ink-soft); }
-    .fee-row strong { font-variant-numeric: tabular-nums; font-size: 1.1rem; }
-    .fee-row i { grid-column: 1 / -1; grid-row: 2; height: 8px; border-radius: 99px; background: var(--mist); overflow: hidden; display: block; }
-    .fee-row b { display: block; height: 100%; border-radius: 99px; background: var(--ember); transition: width 0.45s cubic-bezier(0.2, 0.7, 0.2, 1); }
-    .fee-more { display: inline-block; margin-top: 20px; font-weight: 600; color: var(--link); }
-    @media (max-width: 900px) { .fee-teaser { grid-template-columns: 1fr; gap: 40px; } .sl-hero .tcard { --w: 230px; } }
+    .fee-mini-input input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    .fee-rows { display: grid; gap: 14px; }
+    .fee-row { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: baseline; font-size: 0.9rem; color: var(--text-secondary); }
+    .fee-row strong { color: var(--text-primary); font-variant-numeric: tabular-nums; font-size: 1rem; }
+    .fee-row i { grid-column: 1 / -1; grid-row: 2; height: 6px; border-radius: 99px; background: rgba(255,255,255,0.06); overflow: hidden; display: block; }
+    .fee-row b { display: block; height: 100%; border-radius: 99px; background: var(--accent-grad); transition: width 0.35s ease; }
+    .fee-more { margin-top: 20px; font-size: 0.86rem; font-weight: 600; color: var(--accent); text-decoration: none; }
+    .fee-more:hover { text-decoration: underline; }
   </style>
 </head>
 <body class="warm" data-nav="products">
 <nav>
   <div class="nav-inner">
-    <a href="../index.html" class="wordmark" aria-label="Blueey Labs home">blueey<span>/</span><i>labs</i></a>
+    <a href="../index.html" class="nav-logo"><img src="../assets/images/logo.svg" alt="Blueey Labs" height="28" /></a>
     <ul class="nav-links">
-      <li><a href="../products.html">Apps</a></li>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../products.html">Products</a></li>
       <li><a href="../collects.html">Collects</a></li>
-      <li><a href="../contact.html">Contact</a></li>
+      <li><a href="../contact.html" class="nav-cta">Contact Us</a></li>
     </ul>
-    <button class="theme-toggle" type="button" aria-label="Switch to dark mode">
-      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
-      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
-    </button>
-    <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    <button class="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
   </div>
 </nav>
 
-<header class="app-hero band-ink sl-hero">
-  <div class="wrap split">
-    <div>
-      <div class="app-id">
-        <img src="../assets/images/stocklore-icon.webp" alt="StockLore app icon" width="72" height="72" />
-        <span class="status">In development</span>
-      </div>
-      <h1 data-type data-type-speed="80">StockLore</h1>
-      <p class="lede">Know your inventory. Know your profit. StockLore tracks singles, sealed product, what you paid and every sale, so you see what you really made after fees.</p>
-      <div class="actions">
-        <a href="../contact.html" class="btn btn-primary">Tell me when it launches</a>
-        <a href="../fee-calculator.html" class="btn btn-line">Try the free fee calculator</a>
-      </div>
-    </div>
-    <div class="tcard" style="--frame:#EC6A35;--frame-ink:#fff;--face:#1C1622">
-      <div class="tc-top"><span class="tc-name">StockLore</span><span class="tc-cost">In development</span></div>
-      <div class="tc-art"><img src="../assets/images/stocklore-icon.webp" alt="" style="width:58%;height:auto;border-radius:22%" /></div>
-      <div class="tc-body">
-        <div class="tc-type">iPhone app, card inventory</div>
-        <p class="tc-text">Tracks singles, sealed and every sale, so you see profit after platform fees.</p>
-        <div class="tc-foot"><span>Blueey Labs</span><span>2/3</span></div>
-      </div>
-    </div>
-  </div>
-</header>
-
-<section class="sec" id="features">
-  <div class="wrap">
-    <div class="head" data-reveal><h2>Your inventory, your costs, your real profit.</h2></div>
-    <ul class="rows">
-      <li data-reveal><h3>Singles and sealed</h3><p>Your whole inventory in one place, from single cards to sealed boxes and product.</p></li>
-      <li data-reveal style="--i:1"><h3>Cost of goods</h3><p>Record what you paid for everything, so cost of goods comes from your inventory instead of a guess.</p></li>
-      <li data-reveal style="--i:2"><h3>Market value</h3><p>See what you paid next to what it's worth today.</p></li>
-      <li data-reveal style="--i:3"><h3>Every sale</h3><p>Sales from eBay, Whatnot, TCGPlayer, local deals and more, all in one list.</p></li>
-      <li data-reveal style="--i:4"><h3>Platform fees</h3><p>Each platform takes a cut. StockLore takes it out so your numbers are honest.</p></li>
-      <li data-reveal style="--i:5"><h3>Real profit</h3><p>What you actually made after cost and fees, per sale and overall.</p></li>
-    </ul>
-  </div>
-</section>
-
-<section class="sec band-mist" id="fees">
-  <div class="wrap fee-teaser">
-    <div data-reveal>
-      <h2>Every platform takes a different cut.</h2>
-      <p class="lede">eBay, Whatnot and TCGPlayer each charge their own mix of percentages and per-order fees. Working that out sale by sale in a spreadsheet is slow and easy to get wrong. StockLore does that math on every sale.</p>
-      <div class="actions"><a href="../fee-calculator.html" class="btn btn-primary">Open the full fee calculator</a></div>
-      <p class="fee-fine">Free, no sign-up. StockLore itself is still in development.</p>
-    </div>
-    <div class="fee-mini" data-reveal style="--i:1">
-      <label for="mini-price">If a card sells for</label>
-      <div class="fee-mini-input"><span>$</span><input id="mini-price" type="number" inputmode="decimal" min="0" step="1" value="50" /></div>
-      <div class="fee-rows">
-        <div class="fee-row"><span>eBay keeps</span><i><b id="mb-ebay"></b></i><strong id="mf-ebay"></strong></div>
-        <div class="fee-row"><span>Whatnot keeps</span><i><b id="mb-wn"></b></i><strong id="mf-wn"></strong></div>
-        <div class="fee-row"><span>TCGPlayer keeps</span><i><b id="mb-tcg"></b></i><strong id="mf-tcg"></strong></div>
-      </div>
-      <a class="fee-more" href="../fee-calculator.html">Add your cost and shipping to see real profit</a>
-      <p class="fee-fine">Estimates using standard US rates, before sales tax.</p>
+<section class="app-hero">
+  <div class="app-hero-inner">
+    <div class="app-hero-icon-wrap fade-up"><img src="../assets/images/stocklore-icon.webp" alt="StockLore app icon" class="app-hero-icon" /></div>
+    <span class="badge badge-accent fade-up"><span class="badge-dot"></span>In Development</span>
+    <h1 class="fade-up fade-up-delay-1"><span class="accent-text">StockLore</span></h1>
+    <p class="tagline fade-up fade-up-delay-1">Know your inventory. Know your profit.</p>
+    <p class="lead fade-up fade-up-delay-2">StockLore helps trading-card sellers and collectors track singles and sealed product, cost of goods, and every sale across eBay, Whatnot, TCGPlayer and local deals, so you know your real profit after fees.</p>
+    <div class="app-actions fade-up fade-up-delay-3">
+      <a href="../contact.html" class="btn btn-accent">Get Notified at Launch</a>
+      <a href="../fee-calculator.html" class="btn btn-ghost">Free Fee Calculator</a>
     </div>
   </div>
 </section>
 
-<section class="sec">
-  <div class="wrap split">
-    <div data-reveal>
-      <h2>Built by a seller, for sellers.</h2>
-      <p class="lede" style="margin-top:16px">StockLore comes out of running Blueey Collects: buying collections and sealed product, selling on eBay, Whatnot, TCGPlayer and in person, and needing one place that shows what's left after cost and fees.</p>
+<div class="divider"></div>
+
+<section class="app-block" id="features">
+  <div class="app-narrow">
+    <div class="section-header fade-up">
+      <div class="section-label">What it does</div>
+      <h2>Your inventory, your costs,<br>your real profit.</h2>
     </div>
-    <ul class="check-list" data-reveal style="--i:1">
-      <li>Trading card businesses and resellers</li>
-      <li>Sellers of singles and sealed product</li>
-      <li>Anyone selling on more than one platform</li>
-      <li>Collectors who want to know what their collection is worth</li>
-      <li>Anyone tired of tracking cards in a spreadsheet</li>
-    </ul>
+    <div class="feat-grid">
+      <div class="feat glow fade-up"><div class="emoji">📦</div><h3>Singles &amp; Sealed</h3><p>Keep your whole inventory in one place, from single cards to sealed boxes and product.</p></div>
+      <div class="feat glow fade-up fade-up-delay-1"><div class="emoji">🧾</div><h3>Cost of Goods</h3><p>Record what you paid for everything, so COGS is calculated from your inventory instead of guessed.</p></div>
+      <div class="feat glow fade-up fade-up-delay-2"><div class="emoji">💲</div><h3>Market Value</h3><p>Track what you paid against what it's worth today.</p></div>
+      <div class="feat glow fade-up"><div class="emoji">🛒</div><h3>Every Sale, Any Channel</h3><p>Track sales from eBay, Whatnot, TCGPlayer, local deals and more, all in one place.</p></div>
+      <div class="feat glow fade-up fade-up-delay-1"><div class="emoji">✂️</div><h3>Platform Fees</h3><p>Online platforms take a cut. StockLore accounts for fees so your numbers are honest.</p></div>
+      <div class="feat glow fade-up fade-up-delay-2"><div class="emoji">📈</div><h3>Real Profit</h3><p>See what you actually made after cost and fees, per sale and overall.</p></div>
+    </div>
   </div>
 </section>
 
-<section class="sec band-mist" id="faq">
-  <div class="wrap">
-    <div class="head" data-reveal><h2>Questions.</h2></div>
-    <div class="faq">
+<section class="app-block" style="padding-top: 0;" id="fees">
+  <div class="app-narrow">
+    <div class="callout fee-teaser fade-up">
+      <div>
+        <div class="section-label">The fee problem</div>
+        <h2>Every platform takes <span class="accent-text">a different cut.</span></h2>
+        <p>eBay, Whatnot and TCGPlayer each charge their own mix of percentages and per-order fees. Working that out sale by sale in a spreadsheet is slow and easy to get wrong. StockLore does that math for you on every sale, so you just see what you made.</p>
+        <div class="app-actions" style="justify-content:flex-start; margin-top: 24px;">
+          <a href="../fee-calculator.html" class="btn btn-accent">Try the Free Fee Calculator</a>
+        </div>
+        <p class="fee-fine">Available now, no sign-up. StockLore itself is still in development.</p>
+      </div>
+      <div class="fee-mini" aria-live="polite">
+        <label for="mini-price">If a card sells for</label>
+        <div class="fee-mini-input"><span>$</span><input id="mini-price" type="number" inputmode="decimal" min="0" step="1" value="50" /></div>
+        <div class="fee-rows">
+          <div class="fee-row"><span>eBay keeps</span><i><b id="mb-ebay"></b></i><strong id="mf-ebay"></strong></div>
+          <div class="fee-row"><span>Whatnot keeps</span><i><b id="mb-wn"></b></i><strong id="mf-wn"></strong></div>
+          <div class="fee-row"><span>TCGPlayer keeps</span><i><b id="mb-tcg"></b></i><strong id="mf-tcg"></strong></div>
+        </div>
+        <a class="fee-more" href="../fee-calculator.html">Add your cost and shipping to see real profit →</a>
+        <p class="fee-fine">Estimates using standard US rates, before sales tax.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="app-block" style="padding-top: 0;">
+  <div class="app-narrow">
+    <div class="callout fade-up">
+      <div>
+        <div class="section-label">Who it's for</div>
+        <h2>Built by a seller, <span class="accent-text">for sellers.</span></h2>
+        <p>StockLore comes out of running Blueey Collects: buying collections and sealed product, selling on eBay, Whatnot, TCGPlayer and in person, and needing one place that shows what's left after cost and fees.</p>
+      </div>
+      <ul class="check-list">
+        <li>Trading-card businesses and resellers</li>
+        <li>Sellers of singles and sealed product</li>
+        <li>Anyone selling on more than one platform</li>
+        <li>Collectors who want to know what their collection is worth</li>
+        <li>Anyone tired of tracking cards in a spreadsheet</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="app-block" style="padding-top: 0;" id="faq">
+  <div class="app-narrow" style="max-width: 760px;">
+    <div class="section-header fade-up">
+      <div class="section-label">FAQ</div>
+      <h2>Questions.</h2>
+    </div>
+    <div class="faq fade-up">
       <details><summary>When is StockLore coming out?</summary><p>It's in development and there's no release date yet. <a href="../contact.html">Send us a message</a> and we'll tell you when it's ready.</p></details>
       <details><summary>Who makes it?</summary><p>Blueey Labs, the studio behind Blufinn and the Blueey Collects trading card shop.</p></details>
     </div>
   </div>
 </section>
 
-<section class="sec band-ink" id="support">
-  <div class="wrap support">
-    <div>
+<section class="app-block" style="padding-top: 0;" id="support">
+  <div class="app-narrow" style="max-width: 760px;">
+    <div class="support-card fade-up">
+      <div class="section-label">Stay in the loop</div>
       <h2>Want early access?</h2>
-      <p class="lede">Tell us how you'd use StockLore. Early feedback shapes what gets built.</p>
+      <p>Tell us how you'd use StockLore. Early feedback shapes what gets built.</p>
+      <a href="mailto:info@blueeylabs.com?subject=StockLore" class="btn btn-accent">info@blueeylabs.com</a>
     </div>
-    <a href="mailto:info@blueeylabs.com?subject=StockLore" class="btn btn-gold">Email info@blueeylabs.com</a>
   </div>
 </section>
 
 <footer>
   <div class="footer-inner">
     <div class="footer-col">
-      <a href="../index.html" class="wordmark">blueey<span>/</span><i>labs</i></a>
-      <p class="footer-tag">Apps and trading cards, made in Orlando.</p>
-      <div class="footer-copy"><p>© 2026 Blueey Labs, LLC</p></div>
+      <a href="../index.html" class="footer-logo"><img src="../assets/images/logo.svg" alt="Blueey Labs" height="24" /></a>
+      <div class="footer-copy">
+        <p>© 2026 Blueey Labs, LLC. All rights reserved.</p>
+        <p style="margin-top:6px;">Made with ❤️ in Florida by Blueey Labs</p>
+      </div>
     </div>
     <div class="footer-col">
-      <span class="footer-col-label">Blueey Labs</span>
+      <span class="footer-col-label">Navigation</span>
       <ul class="footer-links">
-        <li><a href="../blufinn/">Blufinn</a></li>
-        <li><a href="../stocklore/">StockLore</a></li>
-        <li><a href="../fee-calculator.html">Seller fee calculator</a></li>
-        <li><a href="../collects.html">Blueey Collects</a></li>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../products.html">Products</a></li>
+      <li><a href="../collects.html">Collects</a></li>
+        <li><a href="../fee-calculator.html">Fee Calculator</a></li>
         <li><a href="../contact.html">Contact</a></li>
       </ul>
     </div>
