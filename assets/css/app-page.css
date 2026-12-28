@@ -1,4 +1,4 @@
-/* Shared layout for the per-app pages (/blufinn, /stocklore) */
+/* Shared layout for the per-app pages (/blufinn, /blustock) */
 body {
   --accent: #00C4FF;
   --accent-grad: linear-gradient(135deg, #2563EB, #00C4FF);
@@ -17,6 +17,15 @@ body.warm {
   --glow-color: rgba(255, 150, 90, 0.95);
   --tone-a: rgba(139, 107, 217, 0.13);
   --tone-b: rgba(245, 128, 74, 0.12);
+}
+
+body.blustock {
+  --accent: #8FD7FF;
+  --accent-grad: linear-gradient(135deg, #368BFF, #1F4FD8);
+  --accent-text: linear-gradient(135deg, #8FD7FF, #368BFF);
+  --accent-soft: rgba(71, 159, 255, 0.12);
+  --accent-border: rgba(71, 159, 255, 0.32);
+  --accent-shadow: rgba(54, 139, 255, 0.36);
 }
 
 .accent-text {

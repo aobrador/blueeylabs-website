@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blustock — Inventory & Profit Tracking for Trading Cards | Blueey Labs</title>
+  <meta name="description" content="Blustock tracks trading card inventory for sellers and collectors: singles, slabs and sealed product, what you paid, what it's worth, and your real profit after fees on every channel." />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/images/favicon-16.png" />
+  <meta property="og:title" content="Blustock — Inventory & Profit Tracking for Trading Cards | Blueey Labs" />
+  <meta property="og:description" content="Blustock tracks trading card inventory for sellers and collectors: singles, slabs and sealed product, what you paid, what it's worth, and your real profit after fees on every channel." />
+  <meta property="og:image" content="https://blueeylabs.com/assets/images/og-image.png" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/app-page.css" />
+  <style>
+    /* Icon assembles itself: the cards drop into the box, like the app's launch screen */
+    .bs-icon { display: block; width: 132px; height: 132px; border-radius: 30px; position: relative; box-shadow: 0 24px 70px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.08); }
+    .bs-icon .c { animation: bsDrop 0.55s cubic-bezier(0.22, 1.3, 0.36, 1) both; }
+    .bs-icon .c1 { animation-delay: 0.45s; } .bs-icon .c2 { animation-delay: 0.62s; } .bs-icon .c3 { animation-delay: 0.79s; }
+    @keyframes bsDrop { from { opacity: 0; transform: translateY(-70px); } to { opacity: 1; transform: none; } }
+    .type-line { min-height: 1.6em; }
+    .caret { display: inline-block; width: 2px; height: 1em; background: var(--accent); margin-left: 3px; vertical-align: -0.12em; animation: bsBlink 1s steps(1) infinite; }
+    @keyframes bsBlink { 50% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .bs-icon .c, .caret { animation: none; } }
+
+    /* Sale receipt */
+    .receipt { border-radius: 22px; padding: 28px; background: rgba(9, 15, 29, 0.75); border: 1px solid var(--accent-border); box-shadow: 0 30px 80px rgba(0,0,0,0.4); }
+    .receipt-top { display: flex; justify-content: space-between; gap: 12px; font-size: 0.85rem; color: var(--text-secondary); padding-bottom: 16px; border-bottom: 1px dashed var(--accent-border); }
+    .receipt-top strong { color: var(--text-primary); }
+    .receipt dl { margin: 16px 0; display: grid; gap: 12px; }
+    .receipt dl div { display: flex; justify-content: space-between; gap: 12px; font-size: 0.95rem; }
+    .receipt dt { color: var(--text-secondary); }
+    .receipt dd { margin: 0; white-space: nowrap; color: var(--text-primary); font-weight: 600; font-variant-numeric: tabular-nums; }
+    .receipt dd.minus { color: #FF8A6B; }
+    .receipt-total { display: flex; justify-content: space-between; align-items: baseline; padding-top: 18px; border-top: 1px dashed var(--accent-border); font-weight: 700; color: var(--text-primary); }
+    .receipt-total b { font-size: 2rem; letter-spacing: -0.03em; color: #4FD08A; font-variant-numeric: tabular-nums; }
+    .fee-teaser { align-items: stretch; }
+    .fee-fine { font-size: 0.76rem !important; color: var(--text-muted); margin-top: 12px; line-height: 1.5 !important; }
+    .fee-mini {
+      background: rgba(10, 15, 28, 0.55); border: 1px solid var(--border); border-radius: 18px; padding: 24px;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .fee-mini label { font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 8px; }
+    .fee-mini-input { position: relative; margin-bottom: 20px; }
+    .fee-mini-input span { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-weight: 700; font-size: 1.3rem; }
+    .fee-mini-input input {
+      width: 100%; font: inherit; font-size: 1.6rem; font-weight: 800; color: var(--text-primary);
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 14px 10px 36px; font-variant-numeric: tabular-nums; -moz-appearance: textfield; appearance: textfield;
+    }
+    .fee-mini-input input::-webkit-outer-spin-button, .fee-mini-input input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    .fee-mini-input input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    .fee-rows { display: grid; gap: 14px; }
+    .fee-row { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: baseline; font-size: 0.9rem; color: var(--text-secondary); }
+    .fee-row strong { color: var(--text-primary); font-variant-numeric: tabular-nums; font-size: 1rem; }
+    .fee-row i { grid-column: 1 / -1; grid-row: 2; height: 6px; border-radius: 99px; background: rgba(255,255,255,0.06); overflow: hidden; display: block; }
+    .fee-row b { display: block; height: 100%; border-radius: 99px; background: var(--accent-grad); transition: width 0.35s ease; }
+    .fee-more { margin-top: 20px; font-size: 0.86rem; font-weight: 600; color: var(--accent); text-decoration: none; }
+    .fee-more:hover { text-decoration: underline; }
+  </style>
+</head>
+<body class="blustock" data-nav="products">
+<nav>
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo"><img src="../assets/images/logo.svg" alt="Blueey Labs" height="28" /></a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../products.html">Products</a></li>
+      <li><a href="../collects.html">Collects</a></li>
+      <li><a href="../contact.html" class="nav-cta">Contact Us</a></li>
+    </ul>
+    <button class="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<section class="app-hero">
+  <div class="orbs"><div class="orb orb-1"></div><div class="orb orb-2"></div></div>
+  <div class="app-hero-inner">
+    <div class="app-hero-icon-wrap fade-up"><svg class="bs-icon" viewBox="0 0 1024 1024" role="img" aria-label="Blustock app icon">
+        <defs><linearGradient id="bsBlue" x1="20%" y1="0%" x2="80%" y2="100%"><stop offset="0%" stop-color="#368BFF"/><stop offset="54%" stop-color="#215CE5"/><stop offset="100%" stop-color="#1336A8"/></linearGradient></defs>
+        <rect width="1024" height="1024" fill="url(#bsBlue)"/>
+        <g transform="translate(218 182) scale(2)">
+          <path class="c c3" fill="#8FD7FF" d="M127 66 Q127 51 141 46 L258 2 Q275 -4 275 14 V129 L224 159 V74 Q224 42 194 50 Z"/>
+          <path class="c c2" fill="#BCE7FF" d="M67 114 Q67 96 83 92 L192 63 Q210 58 210 76 V167 L160 197 V132 Q160 101 130 106 Z"/>
+          <path class="c c1" fill="#E1F4FF" d="M22 151 Q22 136 37 133 L127 115 Q146 111 146 129 V202 Q146 207 141 205 Z"/>
+          <path fill="#FFFFFF" d="M0 172 Q0 160 11 165 L134 221 Q143 226 152 221 L283 142 Q294 135 294 148 V240 Q294 251 284 257 L154 326 Q143 332 132 326 L10 264 Q0 259 0 248 Z"/>
+        </g>
+      </svg></div>
+    <span class="badge badge-accent fade-up"><span class="badge-dot"></span>In Development</span>
+    <h1 class="fade-up fade-up-delay-1"><span class="accent-text">Blustock</span></h1>
+    <p class="tagline fade-up fade-up-delay-1">Know your inventory. Know your profit.</p>
+    <p class="tagline type-line fade-up fade-up-delay-2">Track every <span class="accent-text" id="bs-type">booster box.</span><span class="caret" aria-hidden="true"></span></p>
+    <p class="lead fade-up fade-up-delay-2">Inventory and profit tracking for people who buy and sell trading cards. Blustock remembers what you paid, checks what it's worth, and shows what's left after fees.</p>
+    <div class="app-actions fade-up fade-up-delay-3">
+      <a href="../contact.html" class="btn btn-accent">Get Notified at Launch</a>
+      <a href="../fee-calculator.html" class="btn btn-ghost">Free Fee Calculator</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="app-block" id="sale">
+  <div class="app-narrow">
+    <div class="callout fade-up">
+      <div>
+        <div class="section-label">Every sale</div>
+        <h2>A $160 sale<br><span class="accent-text">isn't $160.</span></h2>
+        <p>Blustock turns each sale into a receipt. It takes out platform fees, shipping and what you paid for the item, and shows what you actually made.</p>
+      </div>
+      <div class="receipt">
+        <div class="receipt-top"><strong>Booster box</strong><span>Sold on Whatnot</span></div>
+        <dl>
+          <div><dt>Sale price</dt><dd>$160.00</dd></div>
+          <div><dt>Platform fees</dt><dd class="minus">−$17.74</dd></div>
+          <div><dt>Shipping and supplies</dt><dd class="minus">−$4.50</dd></div>
+          <div><dt>What you paid, with tax</dt><dd class="minus">−$107.50</dd></div>
+        </dl>
+        <div class="receipt-total"><span>Profit</span><b data-count="30.26">$30.26</b></div>
+        <p class="fee-fine">Example sale. Fees are estimates and can be edited on every sale.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="app-block" style="padding-top: 0;" id="features">
+  <div class="app-narrow">
+    <div class="section-header fade-up">
+      <div class="section-label">What it does</div>
+      <h2>From the day you buy it<br>to the day it sells.</h2>
+    </div>
+    <div class="feat-grid">
+      <div class="feat glow fade-up"><div class="emoji">📷</div><h3>Scan it in</h3><p>Point your camera at a Lorcana or Pokémon card, or scan the barcode on sealed product. You can also search the catalog or add any item by hand.</p></div>
+      <div class="feat glow fade-up fade-up-delay-1"><div class="emoji">📦</div><h3>Singles, slabs and sealed</h3><p>Keep every item in one inventory with its condition, quantity, photo and notes.</p></div>
+      <div class="feat glow fade-up fade-up-delay-2"><div class="emoji">🧾</div><h3>What it really cost</h3><p>Purchase tax and inbound shipping count toward your cost, so your profit starts from the right number.</p></div>
+      <div class="feat glow fade-up"><div class="emoji">🏷️</div><h3>What it’s worth now</h3><p>Daily market prices for supported Lorcana and Pokémon products, with price alerts for the ones you’re watching.</p></div>
+      <div class="feat glow fade-up fade-up-delay-1"><div class="emoji">📡</div><h3>Streams and card shows</h3><p>Group a Whatnot stream or a show into one session, with its sales, giveaways and costs together.</p></div>
+      <div class="feat glow fade-up fade-up-delay-2"><div class="emoji">📊</div><h3>Reports you can hand over</h3><p>See monthly and year-to-date profit by channel, then export it as a CSV.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="app-block" style="padding-top: 0;" id="fees">
+  <div class="app-narrow">
+    <div class="callout fee-teaser fade-up">
+      <div>
+        <div class="section-label">The fee problem</div>
+        <h2>Every platform takes <span class="accent-text">a different cut.</span></h2>
+        <p>eBay, Whatnot and TCGplayer each charge their own mix of percentages and per-order fees. Working that out sale by sale in a spreadsheet is slow and easy to get wrong. Blustock fills in an estimate for you on each sale, and you can edit it to match your payout.</p>
+        <div class="app-actions" style="justify-content:flex-start; margin-top: 24px;">
+          <a href="../fee-calculator.html" class="btn btn-accent">Try the Free Fee Calculator</a>
+        </div>
+        <p class="fee-fine">Available now, no sign-up. Blustock itself is still in development.</p>
+      </div>
+      <div class="fee-mini" aria-live="polite">
+        <label for="mini-price">If a card sells for</label>
+        <div class="fee-mini-input"><span>$</span><input id="mini-price" type="number" inputmode="decimal" min="0" step="1" value="50" /></div>
+        <div class="fee-rows">
+          <div class="fee-row"><span>eBay keeps</span><i><b id="mb-ebay"></b></i><strong id="mf-ebay"></strong></div>
+          <div class="fee-row"><span>Whatnot keeps</span><i><b id="mb-wn"></b></i><strong id="mf-wn"></strong></div>
+          <div class="fee-row"><span>TCGplayer keeps</span><i><b id="mb-tcg"></b></i><strong id="mf-tcg"></strong></div>
+        </div>
+        <a class="fee-more" href="../fee-calculator.html">Add your cost and shipping to see real profit →</a>
+        <p class="fee-fine">Estimates using standard US rates, before sales tax.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="app-block" style="padding-top: 0;">
+  <div class="app-narrow">
+    <div class="callout fade-up">
+      <div>
+        <div class="section-label">Who it's for</div>
+        <h2>Built by a seller, <span class="accent-text">for sellers.</span></h2>
+        <p>Blustock comes out of running Blueey Collects: buying collections and sealed product, selling on eBay, Whatnot, TCGplayer and in person, and needing one place that shows what's left after cost and fees.</p>
+      </div>
+      <ul class="check-list">
+        <li>Trading-card businesses and resellers</li>
+        <li>Sellers of singles and sealed product</li>
+        <li>Anyone selling on more than one platform</li>
+        <li>Collectors who want to know what their collection is worth</li>
+        <li>Anyone tired of tracking cards in a spreadsheet</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="app-block" style="padding-top: 0;" id="privacy">
+  <div class="app-narrow">
+    <div class="callout fade-up">
+      <div>
+        <div class="section-label">Your data</div>
+        <h2>Your numbers <span class="accent-text">stay yours.</span></h2>
+        <p>Your inventory, costs and sales are saved on your iPhone. We don't receive them, and there are no ads or tracking.</p>
+        <p style="margin-top: 14px;"><a href="privacy.html" style="color: var(--accent);">Read the Blustock Privacy Policy</a></p>
+      </div>
+      <ul class="check-list">
+        <li>Use it without an account</li>
+        <li>Turn on iCloud sync only if you want it</li>
+        <li>Share one collection with a partner through iCloud</li>
+        <li>Export a backup whenever you like</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="app-block" style="padding-top: 0;" id="faq">
+  <div class="app-narrow" style="max-width: 760px;">
+    <div class="section-header fade-up">
+      <div class="section-label">FAQ</div>
+      <h2>Questions.</h2>
+    </div>
+    <div class="faq fade-up">
+      <details><summary>When is Blustock coming out?</summary><p>It's in development and there's no release date yet. <a href="../contact.html">Send us a message</a> and we'll tell you when it's ready.</p></details>
+      <details><summary>Is this the app that was called StockLore?</summary><p>Yes. StockLore is now Blustock. It's the same app with a new name and logo.</p></details>
+      <details><summary>Which cards does it support?</summary><p>Blustock has catalogs for Disney Lorcana and Pokémon. You can add anything else by hand.</p></details>
+      <details><summary>Which devices does it run on?</summary><p>It's being built for iPhone with iOS 17 or later.</p></details>
+      <details><summary>Who makes it?</summary><p>Blueey Labs, the studio behind Blufinn and the Blueey Collects trading card shop.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="app-block" style="padding-top: 0;" id="support">
+  <div class="app-narrow" style="max-width: 760px;">
+    <div class="support-card fade-up">
+      <div class="section-label">Support</div>
+      <h2>Questions or ideas?</h2>
+      <p>Email us for help, or tell us how you'd use Blustock. Early feedback shapes what gets built.</p>
+      <a href="mailto:info@blueeylabs.com?subject=Blustock" class="btn btn-accent">info@blueeylabs.com</a>
+      <div class="support-links"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-col">
+      <a href="../index.html" class="footer-logo"><img src="../assets/images/logo.svg" alt="Blueey Labs" height="24" /></a>
+      <div class="footer-copy">
+        <p>© 2026 Blueey Labs, LLC. All rights reserved.</p>
+        <p style="margin-top:6px;">Made with ❤️ in Florida by Blueey Labs</p>
+      </div>
+    </div>
+    <div class="footer-col">
+      <span class="footer-col-label">Navigation</span>
+      <ul class="footer-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../products.html">Products</a></li>
+      <li><a href="../collects.html">Collects</a></li>
+        <li><a href="../fee-calculator.html">Fee Calculator</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <span class="footer-col-label">Legal</span>
+      <ul class="footer-links">
+        <li><a href="../legal/terms.html">Terms of Service</a></li>
+        <li><a href="../legal/privacy.html">Privacy Policy</a></li>
+        <li><a href="../blufinn/terms.html">Blufinn Terms</a></li>
+        <li><a href="../blufinn/privacy.html">Blufinn Privacy</a></li>
+        <li><a href="terms.html">Blustock Terms</a></li>
+        <li><a href="privacy.html">Blustock Privacy</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+<script>typewriter(document.getElementById('bs-type'), ['booster box.', 'graded slab.', 'cold foil.', 'Whatnot stream.', 'card show.']);</script>
+<script>
+(function () {
+  var input = document.getElementById('mini-price');
+  if (!input) return;
+  var usd = function (n) { return n.toLocaleString('en-US', { style: 'currency', currency: 'USD' }); };
+  function run() {
+    var p = parseFloat(input.value); if (!isFinite(p) || p < 0) p = 0;
+    var fees = {
+      ebay: p > 0 ? p * 0.1325 + (p > 10 ? 0.40 : 0.30) : 0,
+      wn: p > 0 ? p * 0.08 + p * 0.029 + 0.30 : 0,
+      tcg: p > 0 ? Math.min(p * 0.1075, 75) + p * 0.025 + 0.30 : 0
+    };
+    var max = Math.max(fees.ebay, fees.wn, fees.tcg, 0.01);
+    Object.keys(fees).forEach(function (k) {
+      document.getElementById('mf-' + k).textContent = usd(fees[k]);
+      document.getElementById('mb-' + k).style.width = (fees[k] / max * 100).toFixed(1) + '%';
+    });
+  }
+  input.addEventListener('input', run);
+  run();
+})();
+</script>
+</body>
+</html>
