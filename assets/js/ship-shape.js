@@ -63,6 +63,17 @@
     });
   }
 
+  // Links into the app. They carry an invite if this page was opened with one, and the outfit once someone picks one.
+  const APP = 'https://shipshape.blueeylabs.com/', invite = new URLSearchParams(location.search).get('join');
+  const send = o => {
+    const q = new URLSearchParams();
+    if (invite) q.set('join', invite.slice(0, 60));
+    if (o) { q.set('look', [o.a, o.c, o.e].join(':')); if (o.r) q.set('raft', o.r); if (o.m) q.set('move', o.m); }
+    const to = APP + (q.size ? '?' + q.toString().replace(/%3A/g, ':') : '');
+    document.querySelectorAll('a[data-start]').forEach(a => { a.href = to; });
+  };
+  if (invite) send();
+
   // Try on a racer
   const stage = $('stage');
   let look = { a: 'octo', c: 'purple', e: 'crown', r: '', m: '' }, moved = 0, stageOn = false, drawStage = () => {};
@@ -84,7 +95,7 @@
     const put = (box, list, key, make) => list.forEach(([id, name, plus]) => {
       const b = document.createElement('button'); b.type = 'button'; b.dataset.v = id; b.className = plus ? 'plus' : '';
       b.setAttribute('aria-label', name + (plus ? ', comes with Crew+' : '') + (later(id) ? ', opens ' + later(id) : '')); b.title = name;
-      make(b, id); b.addEventListener('click', () => { look[key] = id; if (key === 'a') look.c = S.ART[id].own; if (key === 'm') moved = tick; sync(); }); $(box).append(b);
+      make(b, id); b.addEventListener('click', () => { look[key] = id; if (key === 'a') look.c = S.ART[id].own; if (key === 'm') moved = tick; sync(); send(look); }); $(box).append(b);
     });
     const tile = b => { const c = document.createElement('canvas'); c.width = c.height = 16; b.append(c); return c; };
     put('pick-a', Object.entries(S.ART).map(([k, v]) => [k, v.n, v.plus]), 'a', (b, id) => paint(tile(b), id + '::'));
@@ -109,7 +120,7 @@
     const any = list => { const open = list.filter(k => !later(k)); return open[Math.floor(Math.random() * open.length)]; };
     $('surprise').addEventListener('click', () => {
       const was = look.a; do look.a = any(Object.keys(S.ART)); while (look.a === was);
-      look.c = any(Object.keys(S.COLORS)); look.e = any(Object.keys(S.EXTRAS)); look.r = any(['', ...Object.keys(RAFTS)]); look.m = any(Object.keys(MOVES)); moved = tick; sync();
+      look.c = any(Object.keys(S.COLORS)); look.e = any(Object.keys(S.EXTRAS)); look.r = any(['', ...Object.keys(RAFTS)]); look.m = any(Object.keys(MOVES)); moved = tick; sync(); send(look);
     });
     fit(); sync();
   }
