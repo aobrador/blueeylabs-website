@@ -83,6 +83,7 @@
       $('pick-e').querySelectorAll('button').forEach(b => paint(b.firstChild, [look.a, look.c, b.dataset.hat].join(':')));
       const plus = [S.ART[look.a], S.EXTRAS[look.e]].filter(x => x && x.plus).map(x => x.n);
       $('worn').textContent = plus.length ? `${plus.join(' and ')} ${plus.length > 1 ? 'come' : 'comes'} with Crew+.` : 'This whole look is free.';
+      $('plussign').hidden = !plus.length;
       drawStage(tick);
     };
     new IntersectionObserver(([e]) => { stageOn = e.isIntersecting; }).observe(stage);

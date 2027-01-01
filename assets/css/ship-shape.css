@@ -69,7 +69,29 @@ body.ss footer a:hover { color: #fff !important; }
 .ss-maker .opts button { position: relative; width: 60px; height: 60px; border: 0; cursor: pointer; background: var(--foam); box-shadow: var(--box), inset 0 -4px rgba(27, 35, 64, 0.2); }
 .ss-maker .opts button canvas { width: 48px; height: 48px; display: block; margin: 2px auto 0; }
 .ss-maker .opts button[aria-pressed="true"] { background: var(--sun); box-shadow: var(--box), inset 0 4px rgba(27, 35, 64, 0.2); }
-.ss-maker .opts button.plus::after { content: ''; position: absolute; right: 0; top: 0; border: 8px solid; border-color: var(--coral) var(--coral) transparent transparent; }
+/* The small + is still, so a full page of them stays calm. The big sign does the glowing. */
+.ss-maker .opts button.plus::after {
+  content: ''; position: absolute; right: -8px; top: -8px; width: 21px; height: 21px; box-shadow: 0 0 9px 2px #3df0ff;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7' shape-rendering='crispEdges'%3E%3Cpath fill='%231b2340' d='M0 0h7v7H0z'/%3E%3Cpath fill='%233df0ff' d='M3 1h1v2h2v1H4v2H3V4H1V3h2z'/%3E%3C/svg%3E");
+}
+.ss-maker .stage .ss-neon { position: absolute; left: 20px; top: 20px; z-index: 1; }
+@media (max-width: 480px) { .ss-maker .stage .ss-neon { left: 14px; top: 14px; font-size: 24px; padding: 4px 11px 7px; } }
+.ss-maker .stage .ss-neon[hidden] { display: none; }
+
+/* The app's own neon plan signs */
+.ss .ss-neon {
+  --n: #3df0ff; display: inline-block; font: 400 30px/1 var(--pixel); padding: 5px 14px 9px; color: var(--n); background: var(--ink);
+  text-shadow: 0 0 8px var(--n); box-shadow: inset 0 0 0 3px var(--n), 0 0 0 3px var(--ink), 0 0 14px 5px var(--n);
+}
+.ss .ss-neon.coach { --n: #ff7ad9; }
+.ss-plan h3.ss-neon { align-self: flex-start; margin: 0 0 14px 4px; }
+@media (prefers-reduced-motion: no-preference) { .ss .ss-neon { animation: ssNeon 2.4s steps(1) infinite; } }
+@keyframes ssNeon {
+  0%, 100% { box-shadow: inset 0 0 0 3px var(--n), 0 0 0 3px var(--ink), 0 0 14px 5px var(--n); }
+  50% { box-shadow: inset 0 0 0 3px #fff, 0 0 0 3px var(--ink), 0 0 22px 9px var(--n); }
+  62% { box-shadow: inset 0 0 0 3px var(--n), 0 0 0 3px var(--ink), 0 0 6px 1px var(--n); }
+  80% { box-shadow: inset 0 0 0 3px var(--n), 0 0 0 3px var(--ink), 0 0 14px 5px var(--n); }
+}
 .ss-maker .opts.colors button { width: 44px; height: 44px; }
 .ss-maker .opts.colors button[aria-pressed="true"] { background: var(--c); box-shadow: var(--box), 0 0 0 8px var(--sun); }
 .ss-maker .opts.colors button { background: var(--c); }
@@ -144,7 +166,7 @@ body.ss footer a:hover { color: #fff !important; }
   .ss .sec { padding: 64px 0; }
   .ss-types, .ss-maker, .ss-three, .ss-plans, .ss .split, .ss-does, .ss-steps { grid-template-columns: minmax(0, 1fr); }
   .ss-maker { gap: 32px; }
-  .ss-maker .stage { position: static; }
+  .ss-maker .stage { position: relative; top: 0; }
   .ss-three, .ss-steps { gap: 34px; }
   .ss .split { gap: 32px; }
   .ss-hero .over { padding-top: 88px; }
