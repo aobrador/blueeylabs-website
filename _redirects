@@ -1,2 +1,4 @@
 /stocklore /blustock/ 301
 /stocklore/* /blustock/ 301
+/shipshape /ship-shape/ 301
+/coaches /ship-shape/coaches 301

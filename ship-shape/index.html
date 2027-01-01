@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ship Shape: a workout race for you and your friends | Blueey Labs</title>
+  <meta name="description" content="Work out, lose weight or gain weight, and race your friends to the ship. Ship Shape is a free pixel-art challenge game you play in your browser." />
+  <link rel="canonical" href="https://blueeylabs.com/ship-shape/" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/images/favicon-16.png" />
+  <meta property="og:title" content="Ship Shape: a workout race for you and your friends | Blueey Labs" />
+  <meta property="og:description" content="Work out, lose weight or gain weight, and race your friends to the ship. Ship Shape is a free pixel-art challenge game you play in your browser." />
+  <meta property="og:image" content="https://blueeylabs.com/assets/images/ship-shape-og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/ship-shape.css" />
+</head>
+<body class="ss" data-nav="products">
+<nav>
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo"><img src="../assets/images/logo.svg" alt="Blueey Labs" height="28" /></a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../products.html">Products</a></li>
+      <li><a href="../collects.html">Collects</a></li>
+      <li><a href="../contact.html" class="nav-cta">Contact Us</a></li>
+    </ul>
+    <button class="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<header class="ss-hero ss-scene">
+  <canvas data-race="friends" data-demo="1" role="img" aria-label="Four animals on rafts racing toward a cruise ship at sunset"></canvas>
+  <div class="over"><div class="wrap">
+    <h1>Ship Shape</h1>
+    <p>Work out, lose weight or gain weight, and race your friends to the ship. Every step forward moves your raft.</p>
+    <div class="keys"><a class="key" href="https://shipshape.blueeylabs.com/">Start free</a><a class="key alt" href="coaches.html">I train people</a></div>
+  </div></div>
+</header>
+<div class="ss-try"><div class="wrap row">
+  <button type="button" class="key" id="log">Log a workout</button>
+  <p id="said" role="status">You’re the crab. Log a workout and watch your raft move.</p>
+</div></div>
+
+<main>
+<section class="sec"><div class="wrap">
+  <h2>Pick your race</h2>
+  <p class="intro">Whoever starts the challenge picks the type and the day the ship sails.</p>
+  <div class="ss-types">
+    <div><canvas width="16" height="16" data-s="shark::shades" aria-hidden="true"></canvas><div><h3>Lose weight</h3><p>Lose the most by sail day. Count it in pounds, or by percentage, which is fairer when you’re different sizes.</p></div></div>
+    <div><canvas width="16" height="16" data-s="trex::" aria-hidden="true"></canvas><div><h3>Gain weight</h3><p>Be first to reach the crew’s target. Going past it doesn’t earn extra.</p></div></div>
+    <div><canvas width="16" height="16" data-s="crab:red:captain" aria-hidden="true"></canvas><div><h3>Workouts</h3><p>Hit a weekly goal, like 4 days a week. Everyone who keeps it up makes the ship and wins together.</p></div></div>
+    <div><i data-bit="star"></i><div><h3>Star Race</h3><p>Win stars for most workouts, longest workout and more, plus a mystery star at the end. Most stars wins.</p></div></div>
+  </div>
+</div></section>
+
+<section class="sec deep"><div class="wrap">
+  <h2>Try on a racer</h2>
+  <p class="intro">This is who your friends see in the race. A red corner means it comes with Crew+.</p>
+  <div class="ss-maker">
+    <div class="stage"><canvas id="stage" width="150" height="96" role="img" aria-label="Your racer on a raft"></canvas><p id="worn" role="status"></p></div>
+    <div>
+      <fieldset><legend>Character</legend><div class="opts" id="pick-a"></div></fieldset>
+      <fieldset><legend>Color</legend><div class="opts colors" id="pick-c"></div></fieldset>
+      <fieldset><legend>Hat</legend><div class="opts" id="pick-e"></div></fieldset>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2>It’s more fun with a crew</h2>
+  <p class="intro">Send an invite, and your friends join for free.</p>
+  <div class="ss-three">
+    <div><i data-bit="pizza"></i><h3>Throw a pizza</h3><p>Or a tomato, or a fish. It hits their raft just for laughs and never changes the score. Some throws you have to earn.</p></div>
+    <div><i data-bit="laugh"></i><h3>Talk trash</h3><p>Every race has its own crew chat, with reactions. You can also post a short message over your racer.</p></div>
+    <div><i data-bit="trophy"></i><h3>Keep the trophy</h3><p>Earn trophies for workouts, streaks and wins. They’re yours for good, and you can share them as a picture.</p></div>
+  </div>
+</div></section>
+
+<section class="sec deep" id="plans"><div class="wrap">
+  <h2>Racing is free</h2>
+  <p class="intro">Pay only if you want more looks and planning tools, or if you train people. Paying never helps anyone win.</p>
+  <div class="ss-plans">
+    <div class="ss-plan free"><h3>Crew</h3><p class="price">Free</p><p>Everything you need to race your friends.</p>
+      <ul><li>Join as many challenges as you like</li><li>Have 2 running that you started</li><li>Check-ins, charts and workouts</li><li>Crew chat and reminders</li><li>10 characters and 7 hats and extras</li></ul>
+      <a class="key alt" href="https://shipshape.blueeylabs.com/">Start free</a></div>
+    <div class="ss-plan"><h3>Crew+</h3><p class="price">$5 <small>a month</small></p><p>Daily goals, and more ways to show off.</p>
+      <ul><li>Everything in Crew</li><li>Start as many challenges as you want</li><li>Your own daily goals, training week and meal plan</li><li>A chart for each lift</li><li>More characters, hats, rafts, moves and victory dances</li></ul>
+      <a class="key" href="https://shipshape.blueeylabs.com/">Start free</a></div>
+    <div class="ss-plan"><h3>Coach</h3><p class="price">$19 <small>a month</small></p><p>For people who train others.</p>
+      <ul><li>Everything in Crew+</li><li>A dashboard that shows who needs a nudge</li><li>Sessions, training plans and meal plans</li><li>Private chat and notes for each client</li><li>Free for your clients</li></ul>
+      <a class="key" href="coaches.html">See Coach</a></div>
+  </div>
+  <p class="fine">Paid plans renew every month until you cancel, and you can cancel any time in Ship Shape. You keep what you paid for until the month ends. Ask within 14 days of a payment for a full refund. <a href="https://shipshape.blueeylabs.com/terms">Read the terms</a></p>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2>Good to know</h2>
+  <div class="ss-faq">
+    <details><summary>Is it really free?</summary><p>Yes. Joining challenges, check-ins, chats, charts and reminders are free, and we don’t ask for a card to sign up. You can have 2 challenges running that you started.</p></details>
+    <details><summary>Will my friends see my weight?</summary><p>Only if you let them. Your crew sees your progress, and you choose whether they see the actual number. Workouts challenges don’t need your weight at all.</p></details>
+    <details><summary>Do I have to download anything?</summary><p>No. Ship Shape opens in your browser on a phone or computer, and you sign in with Google. Add it to your Home Screen and it opens like an app.</p></details>
+    <details><summary>What if I miss a check-in?</summary><p>You stay in the race with your last number. Check in next time and your raft catches up.</p></details>
+    <details><summary>Who can play?</summary><p>Anyone 18 or older.</p></details>
+    <details><summary>Is this medical advice?</summary><p>No. Ship Shape is a game, and nothing in it is medical advice. Talk to a medical professional before a big change to how you eat or exercise, and stop if something hurts.</p></details>
+  </div>
+</div></section>
+</main>
+
+<section class="ss-end"><div class="wrap">
+  <h2>The ship’s waiting</h2>
+  <p>Pick a racer, start a challenge and send your friends the invite.</p>
+  <div class="keys"><a class="key" href="https://shipshape.blueeylabs.com/">Start free</a></div>
+  <div class="links"><a href="mailto:info@blueeylabs.com?subject=Ship%20Shape">info@blueeylabs.com</a><a href="https://shipshape.blueeylabs.com/privacy">Privacy policy</a><a href="https://shipshape.blueeylabs.com/terms">Terms</a></div>
+</div></section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-col">
+      <a href="../index.html" class="footer-logo"><img src="../assets/images/logo.svg" alt="Blueey Labs" height="24" /></a>
+      <div class="footer-copy">
+        <p>© 2026 Blueey Labs, LLC. All rights reserved.</p>
+        <p style="margin-top:6px;">Made with ❤️ in Florida by Blueey Labs</p>
+      </div>
+    </div>
+    <div class="footer-col">
+      <span class="footer-col-label">Navigation</span>
+      <ul class="footer-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../products.html">Products</a></li>
+        <li><a href="../collects.html">Collects</a></li>
+        <li><a href="../fee-calculator.html">Fee Calculator</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <span class="footer-col-label">Legal</span>
+      <ul class="footer-links">
+        <li><a href="../legal/terms.html">Terms of Service</a></li>
+        <li><a href="../legal/privacy.html">Privacy Policy</a></li>
+        <li><a href="../blufinn/terms.html">Blufinn Terms</a></li>
+        <li><a href="../blufinn/privacy.html">Blufinn Privacy</a></li>
+        <li><a href="../blustock/terms.html">Blustock Terms</a></li>
+        <li><a href="../blustock/privacy.html">Blustock Privacy</a></li>
+        <li><a href="https://shipshape.blueeylabs.com/terms">Ship Shape Terms</a></li>
+        <li><a href="https://shipshape.blueeylabs.com/privacy">Ship Shape Privacy</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/ship-scene.js"></script>
+<script src="../assets/js/ship-shape.js"></script>
+</body>
+</html>

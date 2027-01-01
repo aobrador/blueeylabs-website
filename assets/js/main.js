@@ -65,7 +65,7 @@ function typewriter(el, words, speed = 80, pause = 2000) {
   }
   tick();
 }
-typewriter(document.getElementById('typewriter'), ['your money.', 'your inventory.', 'your collection.', 'the way you work.']);
+typewriter(document.getElementById('typewriter'), ['your money.', 'your crew.', 'your inventory.', 'your collection.', 'the way you work.']);
 
 // ── Pointer effects (desktop only) ──
 if (canHover && !reduceMotion) {

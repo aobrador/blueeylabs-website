@@ -5,14 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="KqsFOCeweIw0oXOMxku_s8AOJ8KxTMyEHTatM_EQQfM" />
   <title>Blueey Labs — Apps, Tools & Trading Cards</title>
-  <meta name="description" content="Blueey Labs is a Florida studio building focused apps like Blufinn and Blustock, and the home of Blueey Collects trading cards." />
+  <meta name="description" content="Blueey Labs is a Florida studio building apps like Ship Shape, Blufinn and Blustock, and the home of Blueey Collects trading cards." />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon-16.png" />
   <meta property="og:title" content="Blueey Labs — Apps, Tools & Trading Cards" />
-  <meta property="og:description" content="Blueey Labs is a Florida studio building focused apps like Blufinn and Blustock, and the home of Blueey Collects trading cards." />
+  <meta property="og:description" content="Blueey Labs is a Florida studio building apps like Ship Shape, Blufinn and Blustock, and the home of Blueey Collects trading cards." />
   <meta property="og:image" content="assets/images/og-image.png" />
   <meta property="og:type" content="website" />
   <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/ship-shape.css" />
   <style>
     /* ── Hero ── */
     .hero { padding: 150px 24px 90px; position: relative; z-index: 1; }
@@ -51,6 +52,8 @@
       display: flex; align-items: center; justify-content: center; overflow: hidden;
     }
     .tile-collects img { width: 80%; height: 80%; object-fit: contain; mix-blend-mode: screen; border-radius: 0; }
+    .tile-ship { width: 120px; height: 120px; top: 0; right: 12%; --r: 6deg; --d: 44; animation-delay: -4.5s; }
+    .tile-ship img { image-rendering: pixelated; }
     @keyframes tileFloat {
       0%, 100% { transform: rotate(var(--r)) translateY(0); }
       50% { transform: rotate(var(--r)) translateY(-14px); }
@@ -192,6 +195,7 @@
       .hero-visual { height: 300px; max-width: 420px; width: 100%; margin: 0 auto; }
       .tile-blufinn { width: 150px; height: 150px; top: 10px; left: 4%; }
       .tile-blustock { width: 132px; height: 132px; top: 110px; right: 4%; }
+      .tile-ship { width: 92px; height: 92px; }
       .tile-collects { width: 104px; height: 104px; left: 26%; }
       .apps-grid { grid-template-columns: 1fr; }
       .collects-card { grid-template-columns: 1fr; padding: 40px 28px; gap: 16px; }
@@ -281,7 +285,7 @@
         <span class="gradient-text typewriter-wrap"><span id="typewriter">your money.</span><span class="cursor"></span></span>
       </h1>
       <p class="hero-sub fade-up fade-up-delay-2">
-        A small Florida studio making focused apps like Blufinn and Blustock. Also the home of Blueey Collects, where we buy, sell and trade cards.
+        A small Florida studio making apps like Ship Shape, Blufinn and Blustock. Also the home of Blueey Collects, where we buy, sell and trade cards.
       </p>
       <div class="hero-actions fade-up fade-up-delay-3">
         <a href="#apps" class="btn btn-primary">See the Apps</a>
@@ -290,6 +294,7 @@
     </div>
     <div class="hero-visual fade-up fade-up-delay-2" aria-hidden="true">
       <a href="blufinn/" class="tile tile-blufinn" tabindex="-1"><img src="assets/images/blufinn-icon.webp" alt="" /></a>
+      <a href="ship-shape/" class="tile tile-ship" tabindex="-1"><img src="assets/images/ship-shape-icon.png" alt="" /></a>
       <a href="blustock/" class="tile tile-blustock" tabindex="-1"><img src="assets/images/blustock-icon.webp" alt="" /></a>
       <a href="collects.html" class="tile tile-collects" tabindex="-1"><span><img src="assets/images/blueey-collects-logo.webp" alt="" /></span></a>
     </div>
@@ -304,8 +309,23 @@
     <div class="section-header fade-up">
       <div class="section-label">Our Apps</div>
       <h2>Tools that do one job<br>really well.</h2>
-      <p>Private, focused apps for your money and your inventory.</p>
+      <p>Apps for your crew, your money and your inventory. Ship Shape is ready to play today.</p>
     </div>
+
+    <article class="ss ss-panel" id="ship-shape">
+      <div class="ss-scene">
+        <canvas data-race="friends" data-tight="1" role="img" aria-label="Four animals on rafts racing toward a cruise ship at sunset"></canvas>
+        <div class="over"><h3>Ship Shape</h3></div>
+      </div>
+      <div class="body">
+        <div>
+          <strong>Race your friends to the ship</strong>
+          <p>Work out, lose weight or gain weight, and every step forward moves your raft. It’s free to play, right in your browser.</p>
+          <p class="more"><a href="ship-shape/">See how it works</a><a href="ship-shape/coaches.html">Ship Shape for coaches</a></p>
+        </div>
+        <div class="keys"><a class="key" href="https://shipshape.blueeylabs.com/">Start free</a></div>
+      </div>
+    </article>
 
     <div class="apps-grid">
       <article class="app-card glow fade-up">
@@ -491,11 +511,15 @@
         <li><a href="blufinn/privacy.html">Blufinn Privacy</a></li>
         <li><a href="blustock/terms.html">Blustock Terms</a></li>
         <li><a href="blustock/privacy.html">Blustock Privacy</a></li>
+        <li><a href="https://shipshape.blueeylabs.com/terms">Ship Shape Terms</a></li>
+        <li><a href="https://shipshape.blueeylabs.com/privacy">Ship Shape Privacy</a></li>
       </ul>
     </div>
   </div>
 </footer>
 
 <script src="assets/js/main.js"></script>
+<script src="assets/js/ship-scene.js"></script>
+<script src="assets/js/ship-shape.js"></script>
 </body>
 </html>
