@@ -1,4 +1,12 @@
 /stocklore /blustock/ 301
 /stocklore/* /blustock/ 301
-/shipshape /ship-shape/ 301
-/coaches /ship-shape/coaches 301
+/shipshape /shape-ship/ 301
+/coaches /shape-ship/coaches 301
+# Keep these for good: the live app and shared links still use the old /ship-shape/ address.
+/ship-shape /shape-ship/ 301
+/ship-shape/ /shape-ship/ 301
+/ship-shape/index.html /shape-ship/ 301
+/ship-shape/index /shape-ship/ 301
+/ship-shape/coaches.html /shape-ship/coaches 301
+/ship-shape/coaches/ /shape-ship/coaches 301
+/ship-shape/* /shape-ship/:splat 301
