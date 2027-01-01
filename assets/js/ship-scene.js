@@ -1,4 +1,4 @@
-/* Ship Shape's pixel art and race scene, copied from the app's public/scene.js so the website draws the real thing.
+/* Shape Ship's pixel art and race scene, copied from the app's public/scene.js so the website draws the real thing.
    Trimmed to what these pages use. If the art changes in the app, copy it again. */
 window.Ship = (function () {
 /* Each sprite is the left half of a 16x12 picture, mirrored when drawn. x: inks that stay put when the color changes, such as skin and hair. */

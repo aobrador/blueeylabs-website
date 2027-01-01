@@ -1,4 +1,4 @@
-// Draws the Ship Shape races on the website, and runs the demo race and the racer picker.
+// Draws the Shape Ship races on the website, and runs the demo race and the racer picker.
 (function () {
   const S = window.Ship, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const brush = g => (k, x, y, w, h) => { g.fillStyle = k; g.fillRect(Math.round(x), Math.round(y), w, h); };
@@ -64,7 +64,7 @@
   }
 
   // Links into the app. They carry an invite if this page was opened with one, and the outfit once someone picks one.
-  const APP = 'https://shipshape.blueeylabs.com/', invite = new URLSearchParams(location.search).get('join');
+  const APP = 'https://shapeship.blueeylabs.com/', invite = new URLSearchParams(location.search).get('join');
   const send = o => {
     const q = new URLSearchParams();
     if (invite) q.set('join', invite.slice(0, 60));
