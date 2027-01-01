@@ -65,29 +65,53 @@
 
   // Try on a racer
   const stage = $('stage');
-  let look = { a: 'octo', c: 'purple', e: 'crown' }, stageOn = false, drawStage = () => {};
+  let look = { a: 'octo', c: 'purple', e: 'crown', r: '', m: '' }, moved = 0, stageOn = false, drawStage = () => {};
   if (stage) {
     const g = stage.getContext('2d'), R = brush(g), word = () => [look.a, look.c, look.e].join(':');
-    drawStage = t => { S.backdrop(g, R, 150, 96, 66, 28, t, calm, 1); const y = 68 + (calm ? 0 : Math.round(Math.sin(t / 7))); S.raft(R, 26, y, 1); S.racer(g, R, word(), 26, y, 'dance', calm ? -1 : t % 96); };
+    drawStage = t => {
+      const low = stage.height < 90, sky = low ? 44 : 66, y = sky + 2 + (calm ? 0 : Math.round(Math.sin(t / 7)));
+      S.backdrop(g, R, 150, stage.height, sky, 28, t, calm, 1);
+      S.raft(R, 26, y, 1, look.r); S.racer(g, R, word(), 26, y, look.m, calm || !look.m ? -1 : (t - moved) % 48);
+    };
+    // Shorter on phones, where it stays on screen while you pick
+    const phone = matchMedia('(max-width: 860px)'), fit = () => { stage.height = phone.matches ? 72 : 96; drawStage(tick); };
+    phone.addEventListener('change', fit);
+    const RAFTS = { flamingo: 'Flamingo', donut: 'Donut', shark: 'Shark', gold: 'Gold', liner: 'Cruise ship', pirate: 'Pirate', sled: 'Sled', swan: 'Swan', board: 'Surfboard' };
+    const MOVES = { dance: 'Dance', spin: 'Spin', flip: 'Backflip', dive: 'Cannonball' };
+    // Look packs open on their day in the app. These dates are copied from there.
+    const OPENS = { hearts: [2027, 1, 1], swan: [2027, 1, 1], flower: [2027, 2, 1], board: [2027, 2, 1] };
+    const later = k => { const d = OPENS[k] && new Date(...OPENS[k]); return d > new Date() ? d.toLocaleDateString('en-US', { month: 'long', day: 'numeric' }) : ''; };
     const put = (box, list, key, make) => list.forEach(([id, name, plus]) => {
       const b = document.createElement('button'); b.type = 'button'; b.dataset.v = id; b.className = plus ? 'plus' : '';
-      b.setAttribute('aria-label', name + (plus ? ', comes with Crew+' : '')); b.title = name;
-      make(b, id); b.addEventListener('click', () => { look[key] = id; if (key === 'a') look.c = S.ART[id].own; sync(); }); $(box).append(b);
+      b.setAttribute('aria-label', name + (plus ? ', comes with Crew+' : '') + (later(id) ? ', opens ' + later(id) : '')); b.title = name;
+      make(b, id); b.addEventListener('click', () => { look[key] = id; if (key === 'a') look.c = S.ART[id].own; if (key === 'm') moved = tick; sync(); }); $(box).append(b);
     });
     const tile = b => { const c = document.createElement('canvas'); c.width = c.height = 16; b.append(c); return c; };
     put('pick-a', Object.entries(S.ART).map(([k, v]) => [k, v.n, v.plus]), 'a', (b, id) => paint(tile(b), id + '::'));
     put('pick-c', Object.keys(S.COLORS).map(k => [k, k[0].toUpperCase() + k.slice(1)]), 'c', (b, id) => b.style.setProperty('--c', S.COLORS[id]));
     put('pick-e', [['', 'Nothing'], ...Object.entries(S.EXTRAS).map(([k, v]) => [k, v.n, v.plus])], 'e', (b, id) => { b.dataset.hat = id; tile(b); });
+    put('pick-r', [['', 'Classic'], ...Object.entries(RAFTS).map(([k, v]) => [k, v, 1])], 'r', (b, id) => {
+      const c = document.createElement('canvas'); c.width = 36; c.height = 20; b.append(c); S.raft(brush(c.getContext('2d')), 9, 1, 0, id);
+    });
+    put('pick-m', [['', 'Stay still'], ...Object.entries(MOVES).map(([k, v]) => [k, v, 1])], 'm', (b, id) => { b.textContent = MOVES[id] || 'Stay still'; });
     const sync = () => {
-      for (const [box, k] of [['pick-a', 'a'], ['pick-c', 'c'], ['pick-e', 'e']]) $(box).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === look[k]));
+      for (const [box, k] of [['pick-a', 'a'], ['pick-c', 'c'], ['pick-e', 'e'], ['pick-r', 'r'], ['pick-m', 'm']]) $(box).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === look[k]));
       $('pick-e').querySelectorAll('button').forEach(b => paint(b.firstChild, [look.a, look.c, b.dataset.hat].join(':')));
       const plus = [S.ART[look.a], S.EXTRAS[look.e]].filter(x => x && x.plus).map(x => x.n);
-      $('worn').textContent = plus.length ? `${plus.join(' and ')} ${plus.length > 1 ? 'come' : 'comes'} with Crew+.` : 'This whole look is free.';
+      if (look.r) plus.push(RAFTS[look.r] + ' raft'); if (look.m) plus.push(MOVES[look.m]);
+      const wait = [look.e, look.r].filter(later);
+      $('worn').textContent = !plus.length ? 'This whole look is free.' : wait.length ? `${S.EXTRAS[wait[0]] ? S.EXTRAS[wait[0]].n : RAFTS[wait[0]] + ' raft'} opens ${later(wait[0])} with Crew+.` : plus.length > 2 ? 'This look comes with Crew+.' : `${plus.join(' and ')} ${plus.length > 1 ? 'come' : 'comes'} with Crew+.`;
       $('plussign').hidden = !plus.length;
       drawStage(tick);
     };
     new IntersectionObserver(([e]) => { stageOn = e.isIntersecting; }).observe(stage);
-    sync();
+    // Only things people can wear today
+    const any = list => { const open = list.filter(k => !later(k)); return open[Math.floor(Math.random() * open.length)]; };
+    $('surprise').addEventListener('click', () => {
+      const was = look.a; do look.a = any(Object.keys(S.ART)); while (look.a === was);
+      look.c = any(Object.keys(S.COLORS)); look.e = any(Object.keys(S.EXTRAS)); look.r = any(['', ...Object.keys(RAFTS)]); look.m = any(Object.keys(MOVES)); moved = tick; sync();
+    });
+    fit(); sync();
   }
 
   // Coach page: cheer on a client
