@@ -141,6 +141,9 @@ body.ss footer a:hover { color: #fff !important; }
 .ss-board b { font: 400 28px/1 var(--pixel); display: block; }
 .ss-board span { font-size: 17px; line-height: 1.35; display: block; }
 .ss-board .key { font-size: 22px; min-width: 128px; }
+.ss-shot { margin: 64px auto 0; max-width: 960px; }
+.ss-shot img { display: block; width: calc(100% - 8px); height: auto; margin: 4px; box-shadow: var(--box); }
+.ss-shot figcaption { font-size: 17px; line-height: 1.45; margin-top: 18px; }
 .ss-board .key.done { background: transparent; box-shadow: none; }
 .ss .split { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 56px; align-items: center; }
 .ss .split .intro { margin-bottom: 0; }
