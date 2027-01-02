@@ -133,6 +133,49 @@ body.ss footer a:hover { color: #fff !important; }
 .ss-end p { max-width: 560px; margin-bottom: 22px; }
 .ss-end .links { display: flex; flex-wrap: wrap; gap: 8px 26px; margin-top: 30px; font-size: 16px; }
 
+/* App screens next to words */
+.ss-duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 390px); gap: 72px; align-items: center; }
+.ss-duo.flip { grid-template-columns: minmax(0, 390px) minmax(0, 1fr); }
+.ss-duo.flip > figure { order: -1; }
+.ss-duo h2 { margin-bottom: 16px; }
+.ss-duo .intro + .intro { margin-top: -20px; }
+.ss-pic { margin: 0; }
+.ss-pic img { display: block; width: calc(100% - 8px); height: auto; margin: 4px; box-shadow: var(--box); }
+.ss-pic.small { max-width: 340px; }
+.ss-pair figure { display: grid; grid-row: span 2; grid-template-rows: subgrid; align-items: start; }
+.ss-pic figcaption { margin-bottom: 22px; max-width: 380px; }
+.ss-pic h3 { margin-bottom: 8px; }
+.ss-types.one { grid-template-columns: minmax(0, 1fr); }
+.ss-types.one > div { padding: 20px 0; }
+.ss-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 390px)); gap: 0 110px; margin-top: 88px; }
+.ss-pair:nth-child(3) { margin-top: 0; }
+.ss-under { margin-top: 72px; padding-top: 48px; border-top: 4px solid var(--ink); }
+.ss .intro.last { margin-bottom: 0; }
+.ss-list { list-style: none; display: grid; gap: 16px; max-width: 560px; }
+.ss .split .intro + .ss-list { margin-top: 28px; }
+.ss-list li, .ss-see li { position: relative; padding-left: 24px; }
+.ss-list li::before, .ss-see li::before { content: ''; position: absolute; left: 0; top: 9px; width: 10px; height: 10px; background: var(--sun); }
+.ss-see li::before { background: var(--ink); }
+.ss-see { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin: 4px; }
+.ss-see > div { background: var(--foam); color: var(--ink); box-shadow: var(--box); padding: 26px 26px 30px; }
+.ss-see > div + div { background: var(--sun); }
+.ss-see ul { list-style: none; display: grid; gap: 12px; margin: 18px 0 0; }
+
+/* A coach's meal */
+.ss-meal { background: #fff; color: var(--ink); margin: 4px; box-shadow: var(--box); }
+.ss-meal h3 { padding: 22px 22px 6px; }
+.ss-meal dl { padding: 10px 22px 24px; display: grid; gap: 12px; }
+.ss-meal dl > div { display: grid; grid-template-columns: 84px 56px minmax(0, 1fr); align-items: center; }
+.ss-meal dt { font-weight: 700; }
+.ss-meal dd { margin: 0; }
+.ss-meal i { display: block; height: 20px; width: calc(var(--n) * 100% / 12); background: repeating-linear-gradient(90deg, var(--k) 0 calc(100% / var(--n) - 4px), transparent calc(100% / var(--n) - 4px) calc(100% / var(--n))); }
+.ss-meal .give { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 14px 20px; background: var(--foam); border-top: 4px solid var(--ink); }
+.ss-meal canvas { width: 56px; height: 56px; }
+.ss-meal .give b { font: 400 28px/1 var(--pixel); display: block; }
+.ss-meal .give span { font-size: 17px; line-height: 1.35; display: block; }
+.ss-meal .key { font-size: 22px; min-width: 128px; }
+.ss-meal .key.done { background: transparent; box-shadow: none; }
+
 /* Coaches */
 .ss-board { background: var(--foam); color: var(--ink); margin: 4px; box-shadow: var(--box); }
 .ss-board > div { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 14px 20px; }
@@ -183,6 +226,14 @@ body.ss footer a:hover { color: #fff !important; }
   .ss-maker { display: block; }
   .ss-maker .stage { top: 76px; z-index: 2; margin-bottom: 32px; }
   .ss-three, .ss-steps { gap: 34px; }
+  .ss-duo, .ss-duo.flip, .ss-pair { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+  .ss-pair { gap: 0; }
+  .ss-pair figure + figure { margin-top: 56px; }
+  .ss-duo.flip > figure { order: 0; }
+  .ss-pic { max-width: 390px; }
+  .ss-pair { margin-top: 64px; }
+  .ss-under { margin-top: 56px; }
+  .ss-shot.wide { display: none; }
   .ss .split { gap: 32px; }
   .ss-hero .over { padding-top: 88px; }
   .ss-hero .over p { font-size: 19px; }
@@ -191,6 +242,10 @@ body.ss footer a:hover { color: #fff !important; }
   .ss-price { grid-template-columns: 1fr; padding: 26px 22px; }
 }
 @media (max-width: 480px) {
+  .ss-see { grid-template-columns: minmax(0, 1fr); }
+  .ss-meal .give { grid-template-columns: 48px minmax(0, 1fr); padding: 14px; }
+  .ss-meal canvas { width: 48px; height: 48px; }
+  .ss-meal .key { grid-column: 2; justify-self: start; }
   .ss-board > div { grid-template-columns: 48px minmax(0, 1fr); padding: 14px; }
   .ss-board canvas { width: 48px; height: 48px; }
   .ss-board .key { grid-column: 2; justify-self: start; }
